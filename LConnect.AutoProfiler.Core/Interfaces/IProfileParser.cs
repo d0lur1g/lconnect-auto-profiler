@@ -10,4 +10,14 @@ namespace LConnect.AutoProfiler.Core.Interfaces;
 public interface IProfileParser
 {
     Task<LightingProfile> ParseProfileAsync(string profileName);
+
+    /// <summary>Indique si le fichier de profil correspondant existe, sans le lire.</summary>
+    bool ProfileExists(string profileName);
+
+    /// <summary>
+    /// Évince du cache le profil correspondant à <paramref name="fileName"/>
+    /// (nom de fichier, ex. <c>profile-cyberpunk-yellow.json</c>).
+    /// Passer <c>null</c> ou une chaîne vide vide l'intégralité du cache.
+    /// </summary>
+    void InvalidateProfileCache(string? fileName);
 }

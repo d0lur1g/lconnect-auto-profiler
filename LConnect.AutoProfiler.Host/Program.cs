@@ -31,10 +31,20 @@ var host = Host.CreateDefaultBuilder(args)
         services.AddSingleton<IProfileParser, JsonProfileParser>();
         services.AddSingleton<IProfileRuleEngine, ProfileRuleEngine>();
 
+        // Résout à chaud le chemin HID courant de chaque contrôleur : celui gravé
+        // dans un profil exporté devient faux dès un changement de port USB.
+        services.AddHttpClient<IControllerRegistry, ControllerRegistry>(client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(5);
+        });
+
         services.AddHttpClient<ILConnectApiClient, LocalLConnectClient>(client =>
         {
             client.Timeout = TimeSpan.FromSeconds(5);
         });
+
+        // Rechargement à chaud de data/profiles et data/rules/rules.json.
+        services.AddHostedService<ProfileFileWatcher>();
 
         // ── Application (Orchestrateur = BackgroundService) ──────────────────
         services.AddHostedService<ProfileOrchestrator>();

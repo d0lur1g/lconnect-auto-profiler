@@ -22,8 +22,12 @@ public sealed class JsonProfileParser : IProfileParser
 {
     private const int MainTypeDevice = 0;
     private const int MainTypeMerge  = 2;
-    private const int SubTypeGaII    = 16789504;
-    private const int SubTypeAio     = 16846849;
+
+    // Le SubType d'un bloc Datas[] est exactement le ControllerTypeID renvoyé par
+    // l'API du service (action=SyncControllerList) : c'est ce qui permet de rattacher
+    // un bloc de profil au chemin HID réellement connecté.
+    private const int SubTypeGaII    = ControllerTypeIds.SlInfinity;    // 16789504
+    private const int SubTypeAio     = ControllerTypeIds.Galahad2LcdV2; // 16846849
 
     private readonly ProfileParserOptions _options;
     private readonly IHostEnvironment     _env;
@@ -32,6 +36,10 @@ public sealed class JsonProfileParser : IProfileParser
     private readonly Dictionary<string, LightingProfile> _profileCache
         = new(StringComparer.OrdinalIgnoreCase);
     private readonly object _lock = new();
+
+    /// <summary>Le service attend du JSON compact, sans indentation.</summary>
+    private static readonly System.Text.Json.JsonSerializerOptions CompactJson
+        = new() { WriteIndented = false };
 
     /// <summary>
     /// GA II : port pair (Inner) → Speed=1, port impair (Outer) → Speed=255.
@@ -109,6 +117,9 @@ public sealed class JsonProfileParser : IProfileParser
         return profile;
     }
 
+    public bool ProfileExists(string profileName)
+        => File.Exists(Path.Combine(ResolvePath(_options.ProfilesDirectory), $"{profileName}.json"));
+
     public void InvalidateProfileCache(string? fileName)
     {
         lock (_lock)
@@ -147,16 +158,18 @@ public sealed class JsonProfileParser : IProfileParser
 
         var lightingConfig = new DeviceConfig
         {
-            DevicePath = devicePath,
-            DeviceType = "LightingSetting",
-            Settings   = new List<LightingSetting>()
+            DevicePath       = devicePath,
+            ControllerTypeId = SubTypeGaII,
+            DeviceType       = "LightingSetting",
+            Settings         = new List<LightingSetting>()
         };
 
         var fanConfig = new DeviceConfig
         {
-            DevicePath = devicePath,
-            DeviceType = "SetFanSpeed",
-            FanGroups  = new List<FanGroupConfig>()
+            DevicePath       = devicePath,
+            ControllerTypeId = SubTypeGaII,
+            DeviceType       = "SetFanSpeed",
+            FanGroups        = new List<FanGroupConfig>()
         };
 
         int groupIndex = 0;
@@ -201,11 +214,9 @@ public sealed class JsonProfileParser : IProfileParser
             if (rpmSetting is not null)
             {
                 var activeMode = rpmSetting["Mode"]?.GetValue<int>() ?? 1;
-                var minSpeed   = rpmSetting["Profiles"]?.AsObject() is { } prof
-                    ? ResolveMinSpeed(prof, activeMode)
-                    : 210;
                 var fanCurve = ExtractActiveFanCurve(
-                    rpmSetting["Profiles"]?.AsObject(), activeMode, groupName, minSpeed, isGaII: true);
+                    rpmSetting["Profiles"]?.AsObject(), activeMode, groupName,
+                    defaultMinSpeed: 210, isGaII: true);
                 if (fanCurve is not null)
                     fanConfig.FanGroups!.Add(new FanGroupConfig { FanGroupIndex = groupIndex, Config = fanCurve });
             }
@@ -236,34 +247,130 @@ public sealed class JsonProfileParser : IProfileParser
         if (aioLighting is not null)
             profile.Devices.Add(new DeviceConfig
             {
-                DevicePath = devicePath,
-                DeviceType = "ScreenLEDLighting",
-                AioLighting = aioLighting
+                DevicePath       = devicePath,
+                ControllerTypeId = SubTypeAio,
+                DeviceType       = "ScreenLEDLighting",
+                AioLighting      = aioLighting
             });
 
         var pumpSetting  = data["Pump"];
         var activePumpMode = pumpSetting?["Mode"]?.GetValue<int>() ?? 10;
         var pumpCurve    = ExtractActiveFanCurve(
-            pumpSetting?["Profiles"]?.AsObject(), activePumpMode, "Pump", minSpeed: 0, isGaII: false);
+            pumpSetting?["Profiles"]?.AsObject(), activePumpMode, "Pump",
+            defaultMinSpeed: 0, isGaII: false);
         if (pumpCurve is not null)
             profile.Devices.Add(new DeviceConfig
             {
-                DevicePath = devicePath,
-                DeviceType = "PumpSpeed",
-                FanCurve   = pumpCurve
+                DevicePath       = devicePath,
+                ControllerTypeId = SubTypeAio,
+                DeviceType       = "PumpSpeed",
+                FanCurve         = pumpCurve
             });
 
         var fanSetting   = data["Fan"];
         var activeFanMode = fanSetting?["Mode"]?.GetValue<int>() ?? 1;
         var fanCurve     = ExtractActiveFanCurve(
-            fanSetting?["Profiles"]?.AsObject(), activeFanMode, "AIO Fan", minSpeed: 0, isGaII: false);
+            fanSetting?["Profiles"]?.AsObject(), activeFanMode, "AIO Fan",
+            defaultMinSpeed: 0, isGaII: false);
         if (fanCurve is not null)
             profile.Devices.Add(new DeviceConfig
             {
-                DevicePath = devicePath,
-                DeviceType = "FanSpeed",
-                FanCurve   = fanCurve
+                DevicePath       = devicePath,
+                ControllerTypeId = SubTypeAio,
+                DeviceType       = "FanSpeed",
+                FanCurve         = fanCurve
             });
+
+        ParseScreen(data, devicePath, profile);
+    }
+
+    // =========================================================================
+    // Écran GA II LCD
+    // =========================================================================
+
+    /// <summary>
+    /// Extrait le contenu affiché par l'écran GA II.
+    ///
+    /// <para>
+    /// Le service ne reçoit pas d'image : il rend <c>ScreenConfigJson</c> dans un
+    /// navigateur CEF hors écran (480×480) puis encode le résultat en H.264 vers
+    /// l'écran. Basculer de thème revient donc simplement à poster un nouveau JSON.
+    /// </para>
+    /// <para>
+    /// L'ordre d'émission compte : rotation et luminosité d'abord, configuration
+    /// ensuite — c'est elle qui déclenche le rechargement de la page.
+    /// </para>
+    /// </summary>
+    private void ParseScreen(JsonNode data, string devicePath, LightingProfile profile)
+    {
+        var rotationNode = data["ScreenRotation"];
+        if (rotationNode is not null && rotationNode.GetValueKind() != System.Text.Json.JsonValueKind.Null)
+            profile.Devices.Add(new DeviceConfig
+            {
+                DevicePath       = devicePath,
+                ControllerTypeId = SubTypeAio,
+                DeviceType       = "ScreenRotation",
+                ScreenRotation   = rotationNode.GetValue<int>()
+            });
+
+        var brightnessNode = data["ScreenBrightness"];
+        if (brightnessNode is not null && brightnessNode.GetValueKind() != System.Text.Json.JsonValueKind.Null)
+            profile.Devices.Add(new DeviceConfig
+            {
+                DevicePath       = devicePath,
+                ControllerTypeId = SubTypeAio,
+                DeviceType       = "ScreenBrightness",
+                ScreenBrightness = Math.Clamp(brightnessNode.GetValue<int>(), 0, 100)
+            });
+
+        var configNode = data["ScreenConfigJson"];
+        if (configNode is null || configNode.GetValueKind() == System.Text.Json.JsonValueKind.Null)
+        {
+            _logger.LogDebug("[Écran] Aucun ScreenConfigJson dans le profil — écran laissé tel quel.");
+            return;
+        }
+
+        // Le profil exporté stocke un objet ; l'API attend une chaîne contenant ce JSON,
+        // sous forme compacte. On re-sérialise donc sans indentation.
+        var configJson = configNode.ToJsonString(CompactJson);
+
+        WarnOnMissingScreenMedia(configNode);
+
+        profile.Devices.Add(new DeviceConfig
+        {
+            DevicePath       = devicePath,
+            ControllerTypeId = SubTypeAio,
+            DeviceType       = "ScreenConfigJson",
+            ScreenConfigJson = configJson
+        });
+
+        _logger.LogDebug("[Écran] ScreenConfigJson ({Length} caractères) : {Json}",
+            configJson.Length, configJson);
+    }
+
+    /// <summary>
+    /// Un thème de type <c>Image</c> pointe vers un fichier de
+    /// <c>%ProgramData%\Lian-Li\L-Connect 3\uploaded\wmsq\</c>. S'il a disparu, l'écran
+    /// reste noir sans le moindre message — d'où cet avertissement explicite.
+    /// </summary>
+    private void WarnOnMissingScreenMedia(JsonNode configNode)
+    {
+        var screens = configNode["Screens"]?.AsArray();
+        if (screens is null) return;
+
+        foreach (var screen in screens)
+        {
+            var path = screen?["Theme"]?["Path"]?.GetValue<string>();
+            if (string.IsNullOrEmpty(path)) continue;
+
+            if (!Uri.TryCreate(path, UriKind.Absolute, out var uri) || !uri.IsFile)
+                continue;
+
+            if (!File.Exists(uri.LocalPath))
+                _logger.LogWarning(
+                    "[Écran] Média introuvable : {Path}. L'écran restera noir tant que ce " +
+                    "fichier n'aura pas été réimporté dans L-Connect 3.", uri.LocalPath);
+        }
     }
 
     // =========================================================================
@@ -325,7 +432,8 @@ public sealed class JsonProfileParser : IProfileParser
         {
             DeviceOrder      = deviceOrder,
             LightingSettings = lightingSettings,
-            DevicePath       = devicePath
+            DevicePath       = devicePath,
+            ControllerTypeId = SubTypeGaII
         };
 
         _logger.LogDebug(
@@ -392,21 +500,39 @@ public sealed class JsonProfileParser : IProfileParser
         };
     }
 
-    private static int ResolveMinSpeed(JsonObject profiles, int targetMode)
+    /// <summary>
+    /// Compose la clé du dictionnaire <c>PhaseInfos</c> décrivant la courbe active.
+    ///
+    /// <para>
+    /// Un profil L-Connect ne contient pas une courbe mais une matrice de courbes,
+    /// indexée par taille de ventilateur, source de température et type de contrôle :
+    /// <c>"Size120mm|CPU|Curve"</c>, <c>"Size140mm|GPU|Fixed"</c>… (<c>"None|CPU|Curve"</c>
+    /// pour l'AIO, dont <c>SupportedFanSize</c> vaut <c>[0]</c>).
+    /// Prendre la première entrée revient à tirer une courbe au hasard.
+    /// </para>
+    /// </summary>
+    private static string BuildPhaseInfoKey(JsonNode profileNode)
     {
-        foreach (var entry in profiles)
+        var fanSize = profileNode["FanSize"]?.GetValue<int>() ?? 0;
+        var size    = fanSize > 0 ? $"Size{fanSize}mm" : "None";
+
+        var source = (profileNode["RPMReferenceSource"]?.GetValue<int>() ?? 0) switch
         {
-            if (entry.Value?["Mode"]?.GetValue<int>() != targetMode) continue;
-            var phaseInfos = entry.Value["PhaseInfos"]?.AsObject();
-            if (phaseInfos is null) break;
-            foreach (var pi in phaseInfos)
-                return pi.Value?["MinSpeed"]?.GetValue<int>() ?? 210;
-        }
-        return 210;
+            1 => "GPU",
+            _ => "CPU"
+        };
+
+        var control = (profileNode["ControlType"]?.GetValue<int>() ?? 1) switch
+        {
+            1 => "Curve",
+            _ => "Fixed"
+        };
+
+        return $"{size}|{source}|{control}";
     }
 
     private FanCurveConfig? ExtractActiveFanCurve(
-        JsonObject? profiles, int targetMode, string label, int minSpeed, bool isGaII)
+        JsonObject? profiles, int targetMode, string label, int defaultMinSpeed, bool isGaII)
     {
         if (profiles is null) return null;
 
@@ -429,17 +555,34 @@ public sealed class JsonProfileParser : IProfileParser
             return null;
         }
 
-        _logger.LogDebug("[{Label}] active fan profile: '{Key}' (mode {Mode})", label, activeKey, targetMode);
-
         var phaseInfos = activeProfileNode["PhaseInfos"]?.AsObject();
         if (phaseInfos is null) return null;
 
-        JsonNode? phaseInfo = null;
-        foreach (var pi in phaseInfos) { phaseInfo = pi.Value; break; }
+        var phaseKey  = BuildPhaseInfoKey(activeProfileNode);
+        var phaseInfo = phaseInfos[phaseKey];
+
+        if (phaseInfo is null)
+        {
+            // Repli : mieux vaut une courbe approximative qu'aucune ventilation pilotée.
+            foreach (var pi in phaseInfos) { phaseKey = pi.Key; phaseInfo = pi.Value; break; }
+
+            _logger.LogWarning(
+                "[{Label}] Courbe '{Expected}' absente du profil (mode {Mode}) ; repli sur '{Fallback}'.",
+                label, BuildPhaseInfoKey(activeProfileNode), targetMode, phaseKey);
+        }
+
         if (phaseInfo is null) return null;
+
+        _logger.LogDebug("[{Label}] profil '{Key}' (mode {Mode}) → courbe '{PhaseKey}'",
+            label, activeKey, targetMode, phaseKey);
+
+        var maxSpeed = phaseInfo["MaxSpeed"]?.GetValue<int>() ?? (isGaII ? 2100 : 100);
+        var minSpeed = phaseInfo["MinSpeed"]?.GetValue<int>() ?? defaultMinSpeed;
 
         var phases = new List<FanPhase>();
 
+        // Le service borne lui-même la courbe à 0 °C et 100 °C : on reproduit ces deux
+        // points pour le GA II, comme le fait L-Connect (cf. FanGroupSpeed0 persisté).
         if (isGaII)
             phases.Add(new FanPhase { Temperature = 0, Speed = minSpeed });
 
@@ -454,14 +597,11 @@ public sealed class JsonProfileParser : IProfileParser
         }
 
         if (isGaII)
-        {
-            var maxSpeed = phaseInfo["MaxSpeed"]?.GetValue<int>() ?? 2100;
             phases.Add(new FanPhase { Temperature = 100, Speed = maxSpeed });
-        }
 
         return new FanCurveConfig
         {
-            MaxSpeed  = phaseInfo["MaxSpeed"]?.GetValue<int>()                  ?? 100,
+            MaxSpeed  = maxSpeed,
             Reference = activeProfileNode["RPMReferenceSource"]?.GetValue<int>() ?? 0,
             Phases    = phases
         };
