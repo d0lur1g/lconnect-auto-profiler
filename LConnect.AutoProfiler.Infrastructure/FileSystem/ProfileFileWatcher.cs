@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using LConnect.AutoProfiler.Application.Services;
 using LConnect.AutoProfiler.Core.Interfaces;
+using LConnect.AutoProfiler.Core.Models;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -119,13 +120,7 @@ public sealed class ProfileFileWatcher : IHostedService, IDisposable
     }
 
     private string ResolvePath(string relativePath)
-    {
-        if (Path.IsPathRooted(relativePath))
-            return relativePath;
-
-        var repoRoot = Path.GetFullPath(Path.Combine(_env.ContentRootPath, ".."));
-        return Path.GetFullPath(Path.Combine(repoRoot, relativePath));
-    }
+        => DataPathResolver.Resolve(relativePath, _env.ContentRootPath);
 
     public void Dispose()
     {
