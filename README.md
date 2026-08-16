@@ -133,13 +133,38 @@ cd LConnect.AutoProfiler.Host
 dotnet run
 ```
 
-## Installation comme service Windows
+## Installation en démarrage automatique
 
 ```powershell
-dotnet publish -c Release -r win-x64 --self-contained
-sc create "LConnectAutoProfiler" binPath="C:\path\to\publish\LConnect.AutoProfiler.Host.exe"
-sc start "LConnectAutoProfiler"
+.\Scripts\install-autostart.ps1
 ```
+
+Le script publie l'agent, l'installe dans `%LOCALAPPDATA%\LConnectAutoProfiler` et
+enregistre une tâche planifiée déclenchée à l'ouverture de session. Aucun droit
+administrateur n'est requis. Pour retirer l'ensemble :
+
+```powershell
+.\Scripts\uninstall-autostart.ps1
+```
+
+Le journal se trouve dans `%LOCALAPPDATA%\LConnectAutoProfiler\agent.log`
+(la fenêtre console est masquée) :
+
+```powershell
+Get-Content "$env:LOCALAPPDATA\LConnectAutoProfiler\agent.log" -Wait -Tail 20
+```
+
+> [!IMPORTANT]
+> **Ne pas installer l'agent comme service Windows** (`sc create`, `New-Service`).
+> Un service s'exécute en session 0, isolée du bureau interactif, où
+> `GetForegroundWindow()` ne renvoie jamais rien. L'agent appliquerait alors le
+> profil par défaut en permanence, sans la moindre erreur dans les journaux.
+> La détection de l'application active impose une exécution dans la session de
+> l'utilisateur connecté, donc une tâche planifiée « à l'ouverture de session ».
+
+Les règles et profils utilisés après installation sont ceux de
+`%LOCALAPPDATA%\LConnectAutoProfiler\data`, pas ceux du dépôt. Ils restent
+rechargés à chaud.
 
 ## Tests
 
@@ -169,6 +194,11 @@ la main sur le flux vidéo de l'écran. Laisse-la fermée : seul le service
 `LConnectService` doit tourner.
 
 ## Dépannage
+
+**Le profil par défaut est appliqué quelle que soit l'application.**
+L'agent ne voit pas la fenêtre active. Vérifier qu'il tourne bien dans la session
+utilisateur (tâche planifiée « à l'ouverture de session ») et non comme service
+Windows — voir l'encadré de la section installation.
 
 **Rien ne se passe, aucune erreur.**
 Vérifier que le service répond :

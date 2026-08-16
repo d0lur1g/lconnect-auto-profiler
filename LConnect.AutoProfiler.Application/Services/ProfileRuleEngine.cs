@@ -4,6 +4,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using LConnect.AutoProfiler.Core.Interfaces;
+using LConnect.AutoProfiler.Core.Models;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -89,16 +90,7 @@ public sealed class ProfileRuleEngine : IProfileRuleEngine
     // -- Private --------------------------------------------------------------
 
     private string ResolvePath(string relativePath)
-    {
-        // Si chemin absolu, on le prend tel quel
-        if (Path.IsPathRooted(relativePath))
-            return relativePath;
-
-        // En dev : ContentRootPath = .../LConnect.AutoProfiler.Host
-        // On remonte à la racine du repo pour trouver data/
-        var repoRoot = Path.GetFullPath(Path.Combine(_env.ContentRootPath, ".."));
-        return Path.GetFullPath(Path.Combine(repoRoot, relativePath));
-    }
+        => DataPathResolver.Resolve(relativePath, _env.ContentRootPath);
 
     private RulesFileContent LoadRules()
     {

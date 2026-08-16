@@ -446,13 +446,7 @@ public sealed class JsonProfileParser : IProfileParser
     // =========================================================================
 
     private string ResolvePath(string relativePath)
-    {
-        if (Path.IsPathRooted(relativePath))
-            return relativePath;
-
-        var repoRoot = Path.GetFullPath(Path.Combine(_env.ContentRootPath, ".."));
-        return Path.GetFullPath(Path.Combine(repoRoot, relativePath));
-    }
+        => DataPathResolver.Resolve(relativePath, _env.ContentRootPath);
 
     /// <summary>
     /// GA II LightingSetting :
