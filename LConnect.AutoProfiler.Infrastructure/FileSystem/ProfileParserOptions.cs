@@ -10,7 +10,13 @@ public sealed class ProfileParserOptions
 
     /// <summary>
     /// Chemin absolu ou relatif vers le dossier contenant les fichiers JSON de profil.
-    /// Exemple : "C:\\Profiles" ou "./profiles"
+    /// Exemple : "C:\\Profiles" ou "data/profiles".
+    ///
+    /// <para>
+    /// Ce défaut doit rester aligné sur appsettings.json : si le fichier de configuration
+    /// n'est pas lu — cas d'un exécutable publié dont le content root ne contient pas
+    /// appsettings.json — c'est cette valeur qui s'applique, silencieusement.
+    /// </para>
     /// </summary>
-    public string ProfilesDirectory { get; set; } = "./profiles";
+    public string ProfilesDirectory { get; set; } = "data/profiles";
 }

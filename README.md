@@ -139,20 +139,28 @@ dotnet run
 .\Scripts\install-autostart.ps1
 ```
 
-Le script publie l'agent, l'installe dans `%LOCALAPPDATA%\LConnectAutoProfiler` et
-enregistre une tâche planifiée déclenchée à l'ouverture de session. Aucun droit
-administrateur n'est requis. Pour retirer l'ensemble :
+Le script publie l'agent dans `C:\ProgramData\LConnectAutoProfiler` et enregistre une
+tâche planifiée déclenchée à l'ouverture de session. Aucun droit administrateur n'est
+requis. Pour retirer l'ensemble :
 
 ```powershell
 .\Scripts\uninstall-autostart.ps1
 ```
 
-Le journal se trouve dans `%LOCALAPPDATA%\LConnectAutoProfiler\agent.log`
-(la fenêtre console est masquée) :
+La tâche lance l'agent avec `--background` : il masque sa propre fenêtre console et
+redirige sa sortie vers `agent.log`, à la racine de l'installation.
 
 ```powershell
-Get-Content "$env:LOCALAPPDATA\LConnectAutoProfiler\agent.log" -Wait -Tail 20
+Get-Content "C:\ProgramData\LConnectAutoProfiler\agent.log" -Wait -Tail 20
 ```
+
+> [!NOTE]
+> L'installation évite délibérément `%LOCALAPPDATA%`. Sur un poste soumis à une
+> politique de sécurité d'entreprise, un exécutable placé dans le profil utilisateur
+> peut se voir refuser le démarrage **lorsque l'initiative vient d'un service** : la
+> tâche échoue en `0x80070002` (« fichier introuvable ») alors que le même binaire se
+> lance sans problème depuis un terminal. Si `C:\ProgramData` posait le même problème,
+> installer ailleurs : `.\Scripts\install-autostart.ps1 -InstallDir 'D:\Apps\LConnectAutoProfiler'`.
 
 > [!IMPORTANT]
 > **Ne pas installer l'agent comme service Windows** (`sc create`, `New-Service`).
@@ -163,7 +171,7 @@ Get-Content "$env:LOCALAPPDATA\LConnectAutoProfiler\agent.log" -Wait -Tail 20
 > l'utilisateur connecté, donc une tâche planifiée « à l'ouverture de session ».
 
 Les règles et profils utilisés après installation sont ceux de
-`%LOCALAPPDATA%\LConnectAutoProfiler\data`, pas ceux du dépôt. Ils restent
+`C:\ProgramData\LConnectAutoProfiler\data`, pas ceux du dépôt. Ils restent
 rechargés à chaud.
 
 ## Tests
