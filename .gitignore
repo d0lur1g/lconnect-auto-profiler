@@ -22,10 +22,13 @@ packages/
 .DS_Store
 Thumbs.db
 
-# Données runtime — profils L-Connect (fichiers volumineux et personnels)
-# Copier manuellement depuis E:\SOFTWARE\00_PROFILES_ALL\Lian Li - L-Connect 3\00_PROFILES
-data/profiles/*.json
-
-# Les règles et overrides sont versionnées (config métier)
-!data/rules/
-!data/overrides/
+# Tout data/ est versionné : profils, règles et overrides.
+#
+# Les profils l'ont longtemps été à moitié — une règle « data/profiles/*.json » ignorait les
+# nouveaux venus alors que les premiers, ajoutés avant elle, restaient suivis. Un clone
+# héritait donc de rules.json sans les profils qu'il référence, et l'agent démarrait en
+# signalant des profils manquants. Ils pèsent ~900 Ko pièce, ce qui reste sans commune mesure
+# avec le coût d'une installation qui ne marche pas.
+#
+# Un profil s'ajoute avec Scripts/import-profile.ps1 depuis les deux archives exportées par
+# L-Connect 3 ; les médias LCD, eux, ne sont pas versionnés (ils vont dans %ProgramData%).

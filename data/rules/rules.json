@@ -26,29 +26,37 @@
     "pwsh": "profile-matrix",
     "windowsterminal": "profile-matrix",
 
-    "chrome": "profile-chrome"
-  },
+    "chrome": "profile-chrome",
 
-  "_pending": {
     "acrobat": "profile-red-white",
     "arc": "profile-rainbow-morph",
     "bcuninstaller": "profile-hell",
     "cities": "profile-blue-light",
     "cs2": "profile-counter-strike",
-    "cyberpunk2077": "profile-cyberpunk-blue",
     "deezer": "profile-dynamic-voice",
     "everything": "profile-hell",
     "excel": "profile-jdownloader",
     "jdownloader2": "profile-jdownloader",
     "l-connect 3": "profile-rainbow-morph",
     "lightroom": "profile-blue-light",
-    "notion": "profile-yellow-purple",
+    "notion": "profile-cyberpunk-yellow-purple",
     "photoshop": "profile-blue-dark",
     "plexamp": "profile-dynamic-voice",
     "potplayermini64": "profile-dynamic-voice",
     "premierepro": "profile-purple-yellow",
     "screentool": "profile-red-white",
-    "vlc": "profile-dynamic-voice",
+    "vlc": "profile-dynamic-voice"
+  },
+
+  "_pending": {
+    "_note": [
+      "« profile-cyberpunk-blue » n'a pas encore d'export dans la bibliothèque : les deux",
+      "entrées ci-dessous attendent le zip correspondant, pas un arbitrage entre profils",
+      "existants. Une fois l'export disponible :",
+      "  .\\Scripts\\import-profile.ps1 -LightingZip '…LightingFanSpeed…' -AssetsZip '…LCDAssets…'",
+      "puis déplacer ces deux lignes vers « mappings »."
+    ],
+    "cyberpunk2077": "profile-cyberpunk-blue",
     "winword": "profile-cyberpunk-blue"
   }
 }
