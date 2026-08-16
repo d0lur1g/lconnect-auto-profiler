@@ -1,4 +1,3 @@
-using System;
 
 namespace LConnect.AutoProfiler.Core.Models;
 

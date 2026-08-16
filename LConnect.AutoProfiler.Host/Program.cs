@@ -12,11 +12,11 @@ using Microsoft.Extensions.Logging;
 // les deux options sont retirées avant la lecture de la configuration.
 args = BackgroundMode.Apply(args);
 
+// Volontairement pas de .UseWindowsService() : l'agent détecte l'application au premier
+// plan via GetForegroundWindow(), qui ne renvoie jamais rien depuis la session 0 où
+// tournent les services. Le rendre hébergeable en service n'offrirait qu'un déploiement
+// silencieusement inopérant — il s'installe en tâche planifiée (Scripts/install-autostart.ps1).
 var host = Host.CreateDefaultBuilder(args)
-    .UseWindowsService(options =>
-    {
-        options.ServiceName = "LConnect AutoProfiler";
-    })
     .ConfigureServices((context, services) =>
     {
         var config = context.Configuration;

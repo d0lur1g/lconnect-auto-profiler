@@ -22,7 +22,7 @@ packages/
 .DS_Store
 Thumbs.db
 
-# Tout data/ est versionné : profils, règles et overrides.
+# Tout data/ est versionné : profils et règles.
 #
 # Les profils l'ont longtemps été à moitié — une règle « data/profiles/*.json » ignorait les
 # nouveaux venus alors que les premiers, ajoutés avant elle, restaient suivis. Un clone

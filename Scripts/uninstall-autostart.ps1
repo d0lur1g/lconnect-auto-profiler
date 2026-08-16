@@ -11,7 +11,10 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $InstallDir = (Join-Path $env:LOCALAPPDATA 'LConnectAutoProfiler'),
+    # Doit rester aligné sur le défaut d'install-autostart.ps1, sinon la désinstallation
+    # retire la tâche et laisse binaires, données et journal sur le disque — sans le dire,
+    # puisque le Test-Path échoue silencieusement.
+    [string] $InstallDir = (Join-Path $env:ProgramData 'LConnectAutoProfiler'),
     [string] $TaskName   = 'LConnectAutoProfiler',
     [switch] $KeepFiles
 )

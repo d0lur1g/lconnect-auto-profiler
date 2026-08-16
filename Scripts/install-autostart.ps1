@@ -3,8 +3,9 @@
     Installe LConnect AutoProfiler en démarrage automatique à l'ouverture de session.
 
 .DESCRIPTION
-    Publie l'agent, le copie dans %LOCALAPPDATA%\LConnectAutoProfiler, et enregistre
-    une tâche planifiée déclenchée à l'ouverture de session.
+    Publie l'agent dans <InstallDir>\bin, place les données dans <InstallDir>\data, et
+    enregistre une tâche planifiée déclenchée à l'ouverture de session. Cette séparation
+    n'est pas cosmétique : l'agent cherche data/ à côté du dossier de son exécutable.
 
     Pourquoi une tâche planifiée et pas un service Windows :
     l'agent détecte l'application au premier plan via GetForegroundWindow(). Un service

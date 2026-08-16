@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 
 namespace LConnect.AutoProfiler.Core.Models;
 

@@ -1,5 +1,3 @@
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace LConnect.AutoProfiler.Core.Interfaces;
 

@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Text.Json.Nodes;
-using System.Threading.Tasks;
 using LConnect.AutoProfiler.Application.Exceptions;
 using LConnect.AutoProfiler.Core.Interfaces;
 using LConnect.AutoProfiler.Core.Models;
@@ -77,10 +73,9 @@ public sealed class JsonProfileParser : IProfileParser
 
         var json = await File.ReadAllTextAsync(filePath);
         var root = JsonNode.Parse(json) ?? throw new InvalidDataException("Invalid JSON.");
-        var profile = new LightingProfile { ProfileName = profileName };
+        var profile = new LightingProfile();
 
-        var datasNode    = root["Datas"]?.AsArray() ?? new JsonArray();
-        string gaIIDevicePath = string.Empty;
+        var datasNode = root["Datas"]?.AsArray() ?? new JsonArray();
 
         foreach (var dataEntry in datasNode)
         {
@@ -90,20 +85,12 @@ public sealed class JsonProfileParser : IProfileParser
             var subType  = dataEntry["SubType"]?.GetValue<int>()  ?? -1;
 
             if (mainType == MainTypeDevice && subType == SubTypeGaII)
-            {
-                var path = dataEntry["Metadata"]?.GetValue<string>() ?? string.Empty;
-                if (!string.IsNullOrEmpty(path))
-                    gaIIDevicePath = path;
                 ParseGaII(dataEntry, profile);
-            }
             else if (mainType == MainTypeDevice && subType == SubTypeAio)
                 ParseAio(dataEntry, profile);
             else if (mainType == MainTypeMerge)
-                ParseMerge(dataEntry, profile, gaIIDevicePath);
+                ParseMerge(dataEntry, profile);
         }
-
-        if (profile.MergeOrder is not null && string.IsNullOrEmpty(profile.MergeOrder.DevicePath))
-            profile.MergeOrder.DevicePath = gaIIDevicePath;
 
         _logger.LogInformation(
             "Profile '{Name}' parsed: {DeviceCount} device(s), MergeOrder={HasMerge}.",
@@ -189,14 +176,6 @@ public sealed class JsonProfileParser : IProfileParser
             _logger.LogDebug(
                 "GA II Group[{Index}] '{Name}': IsIndividual={Ind} LightingMode={Mode} Inner={Inner} Outer={Outer}",
                 groupIndex, groupName, isIndividual, lightingMode, activeInner, activeOuter);
-
-            if (groupIndex == 0)
-            {
-                lightingConfig.IsIndividualMode  = isIndividual;
-                lightingConfig.LightingMode      = lightingMode;
-                lightingConfig.LightingModeInner = lightingModeInner;
-                lightingConfig.LightingModeOuter = lightingModeOuter;
-            }
 
             var allSettings = groupNode["LightingSettings"]?.AsObject();
             if (allSettings is not null)
@@ -381,12 +360,8 @@ public sealed class JsonProfileParser : IProfileParser
     // Merge (MainType=2)
     // =========================================================================
 
-    private void ParseMerge(JsonNode dataEntry, LightingProfile profile, string fallbackDevicePath)
+    private void ParseMerge(JsonNode dataEntry, LightingProfile profile)
     {
-        var devicePath = dataEntry["Metadata"]?.GetValue<string>() ?? string.Empty;
-        if (string.IsNullOrEmpty(devicePath))
-            devicePath = fallbackDevicePath;
-
         var data = dataEntry["Data"];
         if (data is null) return;
 
@@ -404,45 +379,16 @@ public sealed class JsonProfileParser : IProfileParser
             deviceOrder = [0, 1, 2, 3];
         }
 
-        List<LightingSetting>? lightingSettings = null;
-        var mergeNode = data["MergeLightingSetting"];
-        if (mergeNode is not null)
-        {
-            var speedNode = mergeNode["Speed"];
-            int? speed = (speedNode is not null && speedNode.GetValueKind() != System.Text.Json.JsonValueKind.Null)
-                ? speedNode.GetValue<int>()
-                : null;
-
-            var brightnessNode = mergeNode["Brightness"];
-            int brightness = (brightnessNode is not null && brightnessNode.GetValueKind() != System.Text.Json.JsonValueKind.Null)
-                ? brightnessNode.GetValue<int>()
-                : 100;
-
-            lightingSettings = new List<LightingSetting>
-            {
-                new LightingSetting
-                {
-                    Port       = 0,
-                    Mode       = mergeNode["Mode"]?.GetValue<int>()      ?? 0,
-                    Speed      = speed,
-                    Brightness = brightness,
-                    Direction  = mergeNode["Direction"]?.GetValue<int>() ?? 0,
-                    Colors     = ExtractColors(mergeNode["Colors"]?.AsArray())
-                }
-            };
-        }
-
+        // Le bloc « MergeLightingSetting » est délibérément ignoré : le POST
+        // LightingSetting qu'il alimentait écrasait l'éclairage GA II appliqué juste
+        // avant et éteignait les LEDs. Seul l'ordre des devices sert.
         profile.MergeOrder = new MergeOrderConfig
         {
             DeviceOrder      = deviceOrder,
-            LightingSettings = lightingSettings,
-            DevicePath       = devicePath,
             ControllerTypeId = SubTypeGaII
         };
 
-        _logger.LogDebug(
-            "Merge parsed: DevicePath='{Path}', DeviceOrder=[{Order}], LightingSettings={HasLighting}",
-            devicePath, string.Join(",", deviceOrder), lightingSettings is not null);
+        _logger.LogDebug("Merge parsed: DeviceOrder=[{Order}]", string.Join(",", deviceOrder));
     }
 
     // =========================================================================
@@ -779,18 +725,9 @@ public sealed class JsonProfileParser : IProfileParser
                 ? colorContextNode.GetValue<string>()
                 : null;
 
-            result.Add(new LightingColor
-            {
-                ColorContext = colorContext,
-                A   = a,
-                R   = r,
-                G   = g,
-                B   = b,
-                ScA = 1.0,
-                ScR = LightingColor.ToLinear(r),
-                ScG = LightingColor.ToLinear(g),
-                ScB = LightingColor.ToLinear(b)
-            });
+            var color = LightingColor.From(a, r, g, b);
+            color.ColorContext = colorContext;
+            result.Add(color);
         }
 
         return result;

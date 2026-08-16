@@ -22,11 +22,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Service Windows natif + logs console/EventLog -->
-    <PackageReference Include="Microsoft.Extensions.Hosting"                     Version="8.*" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices"     Version="8.*" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Console"             Version="8.*" />
-    <PackageReference Include="Microsoft.Extensions.Logging.EventLog"            Version="8.*" />
+    <!-- Hébergement et journalisation console/EventLog. Pas de
+         Microsoft.Extensions.Hosting.WindowsServices : l'agent ne peut pas tourner en
+         service, cf. le commentaire en tête de Program.cs. -->
+    <PackageReference Include="Microsoft.Extensions.Hosting"          Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console"  Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.Logging.EventLog" Version="8.*" />
   </ItemGroup>
 
   <ItemGroup>

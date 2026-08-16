@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using LConnect.AutoProfiler.Core.Models;
 
 namespace LConnect.AutoProfiler.Infrastructure.Http;
@@ -19,12 +17,12 @@ internal sealed record AioLightingSectionPayload(
 {
     /// <summary>
     /// Mappe Speed% [0–100] → délai API [255–0].
-    /// int.MinValue (StaticColor) ou valeur négative → null (pas de vitesse applicable).
+    /// Une valeur négative — dont la sentinelle StaticColor — signifie « pas de vitesse
+    /// applicable » et se traduit par null.
     /// </summary>
     public static int? ConvertSpeed(int? raw) => raw switch
     {
         null             => null,
-        int.MinValue     => null,
         int v when v < 0 => null,
         int v            => (int)Math.Round((100 - Math.Clamp(v, 0, 100)) / 100.0 * 255)
     };

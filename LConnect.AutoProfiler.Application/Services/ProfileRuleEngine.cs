@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using LConnect.AutoProfiler.Core.Interfaces;
@@ -59,8 +56,6 @@ public sealed class ProfileRuleEngine : IProfileRuleEngine
 
         return rules.Default;
     }
-
-    public string GetDefaultProfileName() => LoadRules().Default;
 
     public IReadOnlyCollection<string> GetReferencedProfileNames()
     {

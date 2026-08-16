@@ -62,13 +62,13 @@ public class ProfileRuleEngineTests : IDisposable
     {
         WriteRules("""{"default":"avant","mappings":{}}""");
         var engine = Build();
-        Assert.Equal("avant", engine.GetDefaultProfileName());
+        Assert.Equal("avant", engine.GetProfileNameForProcess(""));
 
         WriteRules("""{"default":"apres","mappings":{}}""");
-        Assert.Equal("avant", engine.GetDefaultProfileName());   // encore en cache
+        Assert.Equal("avant", engine.GetProfileNameForProcess(""));   // encore en cache
 
         engine.InvalidateCache();
-        Assert.Equal("apres", engine.GetDefaultProfileName());
+        Assert.Equal("apres", engine.GetProfileNameForProcess(""));
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public class ProfileRuleEngineTests : IDisposable
     {
         WriteRules("{ ceci n'est pas du JSON");
 
-        Assert.Equal(string.Empty, Build().GetDefaultProfileName());
+        Assert.Equal(string.Empty, Build().GetProfileNameForProcess(""));
     }
 
     private sealed class StaticOptionsMonitor<T>(T value) : IOptionsMonitor<T>

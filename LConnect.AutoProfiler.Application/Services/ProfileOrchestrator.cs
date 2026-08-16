@@ -1,8 +1,4 @@
-using System;
-using System.Linq;
-using System.Threading;
 using System.Threading.Channels;
-using System.Threading.Tasks;
 using LConnect.AutoProfiler.Application.Exceptions;
 using LConnect.AutoProfiler.Core.Interfaces;
 using LConnect.AutoProfiler.Core.Models;
@@ -166,13 +162,15 @@ public sealed class ProfileOrchestrator : BackgroundService
 
     /// <summary>
     /// Applique le profil par étapes successives, chacune attendue avant la suivante.
-    /// Les deux formats de profil coexistent ici : le format d'export produit des types
-    /// groupés (<c>LightingSetting</c>, <c>SetFanSpeed</c>), le device store des types
-    /// unitaires (<c>LightingPort0..7</c>, <c>FanGroupSpeed0..3</c>) — le classement les
-    /// traite indifféremment.
     /// </summary>
     private async Task ApplyProfileAsync(LightingProfile profile)
     {
+        // L'ordre de fusion passe avant tout le reste : il fixe la topologie des ports,
+        // donc le nombre de LED que les réglages suivants vont adresser. Il ne vient pas
+        // de la liste des appareils — le bloc MainType 2 de l'export le porte à part.
+        if (profile.MergeOrder is not null)
+            await _apiClient.SendMergeOrderAsync(profile.MergeOrder);
+
         var stages = profile.Devices
             .GroupBy(ApplyStage)
             .OrderBy(group => group.Key);
@@ -182,49 +180,29 @@ public sealed class ProfileOrchestrator : BackgroundService
             // Les appareils d'une même étape sont indépendants : rien n'impose de les
             // sérialiser entre eux.
             await Task.WhenAll(stage.Select(device => _apiClient.ApplyAsync(device)));
-
-            // Le MergeOrder du format d'export vit hors de la liste des appareils.
-            if (stage.Key == StageTopology && profile.MergeOrder is not null)
-                await _apiClient.SendMergeOrderAsync(
-                    profile.MergeOrder.DevicePath ?? string.Empty, profile.MergeOrder);
         }
     }
 
-    private const int StageTopology         = 0;   // nombre de ventilateurs, ordre de fusion
-    private const int StageLighting         = 1;
-    private const int StageFans             = 2;
-    private const int StageScreenRotation   = 3;
-    private const int StageScreenBrightness = 4;
-    private const int StageScreenConfig     = 5;
-    private const int StageUnknown          = 6;
+    private const int StageLighting         = 0;
+    private const int StageFans             = 1;
+    private const int StageScreenRotation   = 2;
+    private const int StageScreenBrightness = 3;
+    private const int StageScreenConfig     = 4;
+    private const int StageUnknown          = 5;
 
     /// <summary>
-    /// Étape à laquelle appartient un type de réglage. La topologie passe en premier —
-    /// elle conditionne le nombre de LED par port — et le contenu de l'écran en dernier :
-    /// <c>ScreenConfigJson</c> relance le rendu de la page, autant qu'il voie l'état final.
-    /// Les trois réglages d'écran ont chacun leur étape, l'ordre entre eux comptant.
+    /// Étape à laquelle appartient un type de réglage. Le contenu de l'écran passe en
+    /// dernier : <c>ScreenConfigJson</c> relance le rendu de la page, autant qu'il voie
+    /// l'état final. Les trois réglages d'écran ont chacun leur étape, l'ordre entre eux
+    /// comptant.
     /// </summary>
-    private static int ApplyStage(DeviceConfig device)
+    private static int ApplyStage(DeviceConfig device) => device.DeviceType switch
     {
-        var type = device.DeviceType;
-
-        if (type is "FanQuantity" or "MergeOrder")
-            return StageTopology;
-
-        if (type is "LightingSetting" or "ScreenLEDLighting" or "FanLEDLighting"
-            || type.StartsWith("LightingPort", StringComparison.Ordinal))
-            return StageLighting;
-
-        if (type is "SetFanSpeed" or "PumpSpeed" or "FanSpeed"
-            || type.StartsWith("FanGroupSpeed", StringComparison.Ordinal))
-            return StageFans;
-
-        return type switch
-        {
-            "ScreenRotation"   => StageScreenRotation,
-            "ScreenBrightness" => StageScreenBrightness,
-            "ScreenConfigJson" => StageScreenConfig,
-            _                  => StageUnknown
-        };
-    }
+        "LightingSetting" or "ScreenLEDLighting"   => StageLighting,
+        "SetFanSpeed" or "PumpSpeed" or "FanSpeed" => StageFans,
+        "ScreenRotation"                           => StageScreenRotation,
+        "ScreenBrightness"                         => StageScreenBrightness,
+        "ScreenConfigJson"                         => StageScreenConfig,
+        _                                          => StageUnknown
+    };
 }

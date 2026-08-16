@@ -111,7 +111,7 @@ public class LocalLConnectClientTests
     {
         var (client, handler, _) = BuildClient();
 
-        await client.SendMergeOrderAsync(string.Empty, new MergeOrderConfig
+        await client.SendMergeOrderAsync(new MergeOrderConfig
         {
             DeviceOrder = [0, 1, 2, 3]
         });

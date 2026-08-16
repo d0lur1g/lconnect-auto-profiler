@@ -1,4 +1,3 @@
-using System.Threading.Tasks;
 using LConnect.AutoProfiler.Core.Models;
 
 namespace LConnect.AutoProfiler.Core.Interfaces;

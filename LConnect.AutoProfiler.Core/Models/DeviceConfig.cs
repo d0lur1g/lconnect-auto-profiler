@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
 namespace LConnect.AutoProfiler.Core.Models;
@@ -24,31 +23,6 @@ public class DeviceConfig
     // Éclairage GA II : liste de ports
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<LightingSetting>? Settings { get; set; }
-
-    /// <summary>
-    /// Vrai si les zones Inner et Outer sont configurées indépendamment.
-    /// Lorsque false, LightingMode s'applique à toutes les zones.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public bool? IsIndividualMode { get; set; }
-
-    /// <summary>
-    /// Mode d'éclairage global (utilisé quand IsIndividualMode = false).
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? LightingMode { get; set; }
-
-    /// <summary>
-    /// Mode d'éclairage de la zone Inner (utilisé quand IsIndividualMode = true).
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? LightingModeInner { get; set; }
-
-    /// <summary>
-    /// Mode d'éclairage de la zone Outer (utilisé quand IsIndividualMode = true).
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public int? LightingModeOuter { get; set; }
 
     // Éclairage AIO écran
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -78,17 +52,4 @@ public class DeviceConfig
     /// <summary>Rotation de l'écran GA II, 0–3 (type HTTP <c>ScreenRotation</c>).</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? ScreenRotation { get; set; }
-
-    /// <summary>
-    /// Corps de requête déjà sérialisé, envoyé tel quel sans repasser par le sérialiseur.
-    ///
-    /// <para>
-    /// Utilisé par les profils au format « device store », où chaque fichier contient
-    /// exactement la charge utile que le service persiste pour ce type. La transmettre
-    /// verbatim garantit une fidélité parfaite : aucune valeur n'est réinterprétée en
-    /// chemin, donc aucune ne peut être déformée.
-    /// </para>
-    /// </summary>
-    [JsonIgnore]
-    public string? RawPayload { get; set; }
 }

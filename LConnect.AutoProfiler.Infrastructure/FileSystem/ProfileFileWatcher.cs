@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
 using LConnect.AutoProfiler.Application.Services;
 using LConnect.AutoProfiler.Core.Interfaces;
 using LConnect.AutoProfiler.Core.Models;
@@ -53,19 +48,12 @@ public sealed class ProfileFileWatcher : IHostedService, IDisposable
     {
         var profilesDir = ResolvePath(_parserOptions.ProfilesDirectory);
 
-        // Exports décodés, à plat.
+        // Exports décodés, à plat : c'est le seul format que le parser sait lire.
         Watch(profilesDir, "*.json", name =>
         {
             _parser.InvalidateProfileCache(name);
             _logger.LogInformation("Profil '{Name}' modifié — il sera relu au prochain usage.", name);
         });
-
-        // Copies du device store : arborescence <profil>/device/<md5>/<md5>.0
-        Watch(profilesDir, "*.0", name =>
-        {
-            _parser.InvalidateProfileCache(name);
-            _logger.LogInformation("Profil (device store) modifié — relecture au prochain usage.");
-        }, includeSubdirectories: true);
 
         var rulesFile = ResolvePath(_ruleOptions.RulesFile);
         var rulesDir  = Path.GetDirectoryName(rulesFile);

@@ -1,10 +1,6 @@
-using System;
-using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 using LConnect.AutoProfiler.Core.Interfaces;
 using LConnect.AutoProfiler.Core.Models;
 using Microsoft.Extensions.Logging;
@@ -46,14 +42,6 @@ public sealed class LocalLConnectClient : ILConnectApiClient
 
     public async Task ApplyAsync(DeviceConfig config)
     {
-        // Profils au format « device store » : la charge utile est déjà celle que le
-        // service persiste pour ce type, on la transmet sans la retoucher.
-        if (config.RawPayload is not null)
-        {
-            await SendAsync(config.ControllerTypeId, config.DeviceType, config.RawPayload);
-            return;
-        }
-
         object payload = config.DeviceType switch
         {
             "LightingSetting" => config.Settings
@@ -87,7 +75,7 @@ public sealed class LocalLConnectClient : ILConnectApiClient
         await SendAsync(config.ControllerTypeId, config.DeviceType, json);
     }
 
-    public async Task SendMergeOrderAsync(string devicePath, MergeOrderConfig mergeOrder)
+    public async Task SendMergeOrderAsync(MergeOrderConfig mergeOrder)
     {
         var json = JsonSerializer.Serialize(mergeOrder.DeviceOrder, JsonOpts);
         await SendAsync(mergeOrder.ControllerTypeId, "MergeOrder", json);
