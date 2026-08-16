@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\LConnect.AutoProfiler.Core\LConnect.AutoProfiler.Core.csproj" />
+    <ProjectReference Include="..\..\LConnect.AutoProfiler.Application\LConnect.AutoProfiler.Application.csproj" />
+    <ProjectReference Include="..\..\LConnect.AutoProfiler.Infrastructure\LConnect.AutoProfiler.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk"      Version="17.*" />
+    <PackageReference Include="xunit"                       Version="2.*" />
+    <PackageReference Include="xunit.runner.visualstudio"   Version="2.*" />
+  </ItemGroup>
+
+</Project>
