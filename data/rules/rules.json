@@ -2,12 +2,12 @@
   "_comment": "Mapping process name (sans .exe, casse ignorée) → nom du profil dans data/profiles/",
 
   "_pending_comment": [
-    "Les entrées de « _pending » visent des profils qui n'existent pas encore dans data/profiles/.",
-    "Elles sont conservées ici pour mémoire mais ne sont PAS appliquées : tant qu'un profil est absent,",
-    "l'application concernée retomberait sur « default ».",
-    "Pour en activer une : déposer le profil dans data/profiles/ — soit une copie du device store",
-    "(<nom>/device/<md5>/<md5>.0), soit un export décodé (<nom>.json) — puis déplacer la ligne",
-    "de « _pending » vers « mappings »."
+    "« _pending » sert de salle d'attente aux mappages dont le profil n'existe pas encore dans",
+    "data/profiles/. Ils ne sont PAS appliqués : l'application concernée retomberait sur « default ».",
+    "Pour en activer un, importer le profil depuis ses deux archives L-Connect 3 :",
+    "  .\\Scripts\\import-profile.ps1 -LightingZip '…LightingFanSpeed….zip' -AssetsZip '…LCDAssets….zip'",
+    "puis déplacer la ligne vers « mappings ».",
+    "Seul ce format est lu ; les dossiers « profile »/« device » du stockage natif ne le sont pas."
   ],
 
   "default": "profile-cyberpunk-yellow",
@@ -33,6 +33,7 @@
     "bcuninstaller": "profile-hell",
     "cities": "profile-blue-light",
     "cs2": "profile-counter-strike",
+    "cyberpunk2077": "profile-cyberpunk-blue",
     "deezer": "profile-dynamic-voice",
     "everything": "profile-hell",
     "excel": "profile-jdownloader",
@@ -45,18 +46,9 @@
     "potplayermini64": "profile-dynamic-voice",
     "premierepro": "profile-purple-yellow",
     "screentool": "profile-red-white",
-    "vlc": "profile-dynamic-voice"
+    "vlc": "profile-dynamic-voice",
+    "winword": "profile-cyberpunk-blue"
   },
 
-  "_pending": {
-    "_note": [
-      "« profile-cyberpunk-blue » n'a pas encore d'export dans la bibliothèque : les deux",
-      "entrées ci-dessous attendent le zip correspondant, pas un arbitrage entre profils",
-      "existants. Une fois l'export disponible :",
-      "  .\\Scripts\\import-profile.ps1 -LightingZip '…LightingFanSpeed…' -AssetsZip '…LCDAssets…'",
-      "puis déplacer ces deux lignes vers « mappings »."
-    ],
-    "cyberpunk2077": "profile-cyberpunk-blue",
-    "winword": "profile-cyberpunk-blue"
-  }
+  "_pending": {}
 }
