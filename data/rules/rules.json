@@ -24,14 +24,15 @@
     "openconsole": "profile-matrix",
     "powershell": "profile-matrix",
     "pwsh": "profile-matrix",
-    "windowsterminal": "profile-matrix"
+    "windowsterminal": "profile-matrix",
+
+    "chrome": "profile-chrome"
   },
 
   "_pending": {
     "acrobat": "profile-red-white",
     "arc": "profile-rainbow-morph",
     "bcuninstaller": "profile-hell",
-    "chrome": "profile-chrome",
     "cities": "profile-blue-light",
     "cs2": "profile-counter-strike",
     "cyberpunk2077": "profile-cyberpunk-blue",
