@@ -16,7 +16,13 @@
     127.0.0.1 et de lectures de fichiers.
 
 .PARAMETER InstallDir
-    Dossier d'installation. Défaut : %LOCALAPPDATA%\LConnectAutoProfiler
+    Dossier d'installation. Défaut : C:\ProgramData\LConnectAutoProfiler
+
+    Volontairement hors de %LOCALAPPDATA% : sur un poste soumis à une politique de
+    sécurité d'entreprise, un exécutable placé dans le profil utilisateur peut se voir
+    refuser le démarrage lorsqu'il est lancé par le Planificateur de tâches — la tâche
+    échoue alors en 0x80070002, « fichier introuvable », alors que le même binaire se
+    lance sans problème depuis un terminal. Constaté sur ce poste.
 
 .PARAMETER TaskName
     Nom de la tâche planifiée. Défaut : LConnectAutoProfiler
@@ -29,37 +35,26 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $InstallDir = (Join-Path $env:LOCALAPPDATA 'LConnectAutoProfiler'),
+    [string] $InstallDir = (Join-Path $env:ProgramData 'LConnectAutoProfiler'),
     [string] $TaskName   = 'LConnectAutoProfiler',
     [switch] $SkipBuild
 )
 
 $ErrorActionPreference = 'Stop'
 
-$repoRoot  = Split-Path -Parent $PSScriptRoot
-$hostProj  = Join-Path $repoRoot 'LConnect.AutoProfiler.Host'
-$publishDir = Join-Path $repoRoot 'publish'
-$logFile   = Join-Path $InstallDir 'agent.log'
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$hostProj = Join-Path $repoRoot 'LConnect.AutoProfiler.Host'
+$binDir   = Join-Path $InstallDir 'bin'
+$dataDir  = Join-Path $InstallDir 'data'
+$logFile  = Join-Path $InstallDir 'agent.log'
+$exe      = Join-Path $binDir 'LConnect.AutoProfiler.Host.exe'
 
-Write-Host "Dépôt      : $repoRoot"
+Write-Host "Dépôt       : $repoRoot"
 Write-Host "Installation: $InstallDir"
 
-# ── 1. Publication ────────────────────────────────────────────────────────────
-if (-not $SkipBuild) {
-    Write-Host "`n[1/4] Publication (self-contained win-x64)…"
-    dotnet publish $hostProj -c Release -r win-x64 --self-contained true -o $publishDir
-    if ($LASTEXITCODE -ne 0) { throw "dotnet publish a échoué (code $LASTEXITCODE)." }
-} else {
-    Write-Host "`n[1/4] Publication ignorée (-SkipBuild)."
-}
+# ── 1. Arrêt de l'instance en place ───────────────────────────────────────────
+Write-Host "`n[1/4] Arrêt de l'instance éventuellement en cours…"
 
-$exeSource = Join-Path $publishDir 'LConnect.AutoProfiler.Host.exe'
-if (-not (Test-Path $exeSource)) { throw "Exécutable introuvable : $exeSource" }
-
-# ── 2. Copie ──────────────────────────────────────────────────────────────────
-Write-Host "`n[2/4] Copie vers $InstallDir…"
-
-# La tâche peut déjà tourner : on l'arrête avant d'écraser les fichiers.
 if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
     Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
 }
@@ -67,30 +62,52 @@ Get-Process -Name 'LConnect.AutoProfiler.Host' -ErrorAction SilentlyContinue |
     Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 500
 
-New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-Copy-Item "$publishDir\*" $InstallDir -Recurse -Force
+# ── 2. Publication directement dans le dossier d'installation ─────────────────
+# L'agent cherche data/ à côté du dossier de son exécutable : on publie donc dans
+# <install>/bin et on place les données dans <install>/data. Publier directement à
+# destination évite toute copie intermédiaire — et les pertes de fichiers qui vont avec.
+if (-not $SkipBuild) {
+    Write-Host "`n[2/4] Publication (self-contained win-x64) vers $binDir…"
+    dotnet publish $hostProj -c Release -r win-x64 --self-contained true -o $binDir
+    if ($LASTEXITCODE -ne 0) { throw "dotnet publish a échoué (code $LASTEXITCODE)." }
+} else {
+    Write-Host "`n[2/4] Publication ignorée (-SkipBuild)."
+}
 
-# L'agent résout data/ en remontant d'un cran depuis son dossier : on reproduit
-# la même disposition qu'en dépôt (<racine>/data, exécutable dans <racine>/bin).
-$binDir = Join-Path $InstallDir 'bin'
-New-Item -ItemType Directory -Force -Path $binDir | Out-Null
-Move-Item "$InstallDir\*" $binDir -Force -Exclude 'bin', 'data', 'agent.log' -ErrorAction SilentlyContinue
-Copy-Item (Join-Path $repoRoot 'data') $InstallDir -Recurse -Force
+if (-not (Test-Path $exe)) { throw "Exécutable introuvable après publication : $exe" }
 
-$exe = Join-Path $binDir 'LConnect.AutoProfiler.Host.exe'
+# Le projet publie en fichier unique auto-extractible : le runtime .NET est embarqué
+# dans l'exécutable, qui pèse donc plusieurs dizaines de Mo. Un exe léger signalerait
+# une publication framework-dependent, inexploitable sans .NET installé.
+$exeSizeMb = [math]::Round((Get-Item $exe).Length / 1MB, 1)
+if ($exeSizeMb -lt 20) {
+    throw "Exécutable suspect ($exeSizeMb Mo) : la publication self-contained a échoué."
+}
+Write-Host "  Exécutable autonome : $exeSizeMb Mo."
+
+New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
+Copy-Item (Join-Path $repoRoot 'data\*') $dataDir -Recurse -Force
+
+if (-not (Test-Path (Join-Path $dataDir 'rules\rules.json'))) {
+    throw "rules.json manquant dans $dataDir"
+}
+
 Write-Host "  Exécutable : $exe"
-Write-Host "  Données    : $(Join-Path $InstallDir 'data')"
+Write-Host "  Données    : $dataDir"
 
 # ── 3. Tâche planifiée ────────────────────────────────────────────────────────
 Write-Host "`n[3/4] Enregistrement de la tâche « $TaskName »…"
 
-# PowerShell sert de lanceur pour deux raisons : masquer la fenêtre console de
-# l'agent, et rediriger sa sortie vers un fichier — sans console, ce serait la
-# seule trace disponible.
-$command  = "& '$exe' --Logging:LogLevel:LConnect.AutoProfiler=Information *>> '$logFile'"
-$action   = New-ScheduledTaskAction -Execute 'powershell.exe' `
-    -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -Command `"$command`"" `
-    -WorkingDirectory $binDir
+# La tâche lance l'exécutable directement. Une version antérieure passait par
+# powershell.exe pour masquer la console et rediriger la sortie ; le Planificateur
+# n'a jamais réussi à en analyser les guillemets — la même ligne fonctionnant
+# pourtant depuis un terminal. L'agent assure lui-même ces deux fonctions.
+# Aucun guillemet : le Planificateur les analyse mal et échoue alors en 0x80070002,
+# « fichier introuvable », en désignant l'exécutable qui existe pourtant. Le chemin du
+# journal est déduit par l'agent (agent.log à la racine de l'installation).
+$arguments = "--background --Logging:LogLevel:LConnect.AutoProfiler=Information"
+
+$action = New-ScheduledTaskAction -Execute $exe -Argument $arguments -WorkingDirectory $binDir
 $trigger  = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" `
     -LogonType Interactive -RunLevel Limited
@@ -105,14 +122,42 @@ Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger `
 
 # ── 4. Démarrage ──────────────────────────────────────────────────────────────
 Write-Host "`n[4/4] Démarrage…"
+Remove-Item $logFile -Force -ErrorAction SilentlyContinue
 Start-ScheduledTask -TaskName $TaskName
-Start-Sleep -Seconds 3
 
-$running = Get-Process -Name 'LConnect.AutoProfiler.Host' -ErrorAction SilentlyContinue
+$running = $null
+foreach ($attempt in 1..10) {
+    Start-Sleep -Seconds 1
+    $running = Get-Process -Name 'LConnect.AutoProfiler.Host' -ErrorAction SilentlyContinue
+    if ($running) { break }
+}
+
 if ($running) {
     Write-Host "`nAgent démarré (PID $($running.Id))." -ForegroundColor Green
+    Start-Sleep -Seconds 3
+    if (Test-Path $logFile) {
+        Write-Host "`nPremières lignes du journal :"
+        Get-Content $logFile -Tail 12 | ForEach-Object { "  $_" }
+    }
 } else {
-    Write-Warning "L'agent ne semble pas avoir démarré. Consulte $logFile"
+    $result = (Get-ScheduledTaskInfo -TaskName $TaskName).LastTaskResult
+    Write-Warning "L'agent n'a pas démarré (code de retour de la tâche : 0x$('{0:X8}' -f $result))."
+
+    if ($result -eq 0x80070002) {
+        Write-Host @"
+
+  Le Planificateur signale « fichier introuvable » alors que l'exécutable existe :
+  c'est le symptôme d'une politique de sécurité interdisant le démarrage depuis
+  $InstallDir lorsque l'initiative vient d'un service.
+
+  Réinstalle ailleurs, par exemple :
+      .\Scripts\install-autostart.ps1 -InstallDir 'D:\Apps\LConnectAutoProfiler'
+"@
+    } elseif (Test-Path $logFile) {
+        Get-Content $logFile -Tail 20
+    } else {
+        Write-Host "Aucun journal produit : l'agent n'a pas atteint son point d'entrée."
+    }
 }
 
 Write-Host @"

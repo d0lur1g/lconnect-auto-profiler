@@ -1,11 +1,16 @@
 using LConnect.AutoProfiler.Application.Services;
 using LConnect.AutoProfiler.Core.Interfaces;
+using LConnect.AutoProfiler.Host;
 using LConnect.AutoProfiler.Infrastructure.FileSystem;
 using LConnect.AutoProfiler.Infrastructure.Http;
 using LConnect.AutoProfiler.Infrastructure.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+
+// --background masque la console et --log-file=<chemin> redirige la sortie ;
+// les deux options sont retirées avant la lecture de la configuration.
+args = BackgroundMode.Apply(args);
 
 var host = Host.CreateDefaultBuilder(args)
     .UseWindowsService(options =>
