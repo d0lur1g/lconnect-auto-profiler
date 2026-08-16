@@ -126,9 +126,13 @@ Pour retirer l'ensemble :
 .\Scripts\uninstall-autostart.ps1
 ```
 
-La tâche lance l'agent avec `--background` : il masque sa propre fenêtre console et redirige
-sa sortie vers `agent.log`, à la racine de l'installation. `--log-file=<chemin>` permet de
-la rediriger ailleurs.
+**Aucune fenêtre n'apparaît à l'ouverture de session** : l'agent est compilé en application
+Windows (`WinExe`), donc aucune console ne lui est allouée — ni au démarrage, ni en
+arrière-plan. La tâche le lance avec `--background`, qui redirige sa sortie vers `agent.log`,
+à la racine de l'installation ; `--log-file=<chemin>` permet de l'écrire ailleurs.
+
+Sans `--background`, l'agent se raccroche au terminal appelant : `dotnet run` affiche donc
+ses journaux comme avant.
 
 ```powershell
 Get-Content "C:\ProgramData\LConnectAutoProfiler\agent.log" -Wait -Tail 20

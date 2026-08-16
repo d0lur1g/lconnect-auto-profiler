@@ -1,6 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk.Worker">
 
   <PropertyGroup>
+    <!-- WinExe et non Exe : Windows alloue la console d'un exécutable console avant tout
+         code managé. La masquer ensuite laissait une fenêtre apparaître le temps d'une
+         image puis subsister en arrière-plan. Sans sous-système console, il n'y a rien à
+         masquer — BackgroundMode se raccroche au terminal appelant quand il y en a un. -->
+    <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

@@ -105,7 +105,8 @@ Write-Host "`n[3/4] Enregistrement de la tâche « $TaskName »…"
 # La tâche lance l'exécutable directement. Une version antérieure passait par
 # powershell.exe pour masquer la console et rediriger la sortie ; le Planificateur
 # n'a jamais réussi à en analyser les guillemets — la même ligne fonctionnant
-# pourtant depuis un terminal. L'agent assure lui-même ces deux fonctions.
+# pourtant depuis un terminal. L'agent n'a de toute façon aucune console à masquer :
+# il est compilé en WinExe. --background ne fait plus que rediriger sa sortie.
 # Aucun guillemet : le Planificateur les analyse mal et échoue alors en 0x80070002,
 # « fichier introuvable », en désignant l'exécutable qui existe pourtant. Le chemin du
 # journal est déduit par l'agent (agent.log à la racine de l'installation).
