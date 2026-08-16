@@ -78,4 +78,17 @@ public class DeviceConfig
     /// <summary>Rotation de l'écran GA II, 0–3 (type HTTP <c>ScreenRotation</c>).</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? ScreenRotation { get; set; }
+
+    /// <summary>
+    /// Corps de requête déjà sérialisé, envoyé tel quel sans repasser par le sérialiseur.
+    ///
+    /// <para>
+    /// Utilisé par les profils au format « device store », où chaque fichier contient
+    /// exactement la charge utile que le service persiste pour ce type. La transmettre
+    /// verbatim garantit une fidélité parfaite : aucune valeur n'est réinterprétée en
+    /// chemin, donc aucune ne peut être déformée.
+    /// </para>
+    /// </summary>
+    [JsonIgnore]
+    public string? RawPayload { get; set; }
 }
