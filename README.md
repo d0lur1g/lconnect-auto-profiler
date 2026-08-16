@@ -186,14 +186,39 @@ l'agent ne parle plus le même protocole que L-Connect 3.
 
 ## Ajouter un nouveau profil
 
-1. Régler l'éclairage voulu dans L-Connect 3, puis exporter
-   (*Profile → Export → Lighting & Fan Speed*).
-2. Décoder l'export vers `data/profiles/<mon-profil>.json`.
+1. Régler l'ambiance voulue dans L-Connect 3, puis exporter **les deux archives** :
+   *Profile → Export* → `Lighting & Fan Speed` et `LCD Assets`.
+2. Importer :
+   ```powershell
+   .\Scripts\import-profile.ps1 `
+       -LightingZip 'E:\…\matrix - L-Connect_LightingFanSpeed_20260816.zip' `
+       -AssetsZip   'E:\…\matrix - L-Connect_LCDAssets_20260816.zip' `
+       -Name profile-matrix
+   ```
+   Le script décode l'archive vers `data/profiles/profile-matrix.json` et déplie les
+   médias dans `C:\ProgramData\Lian-Li\L-Connect 3\uploaded\`. Sans l'archive de médias,
+   un thème d'écran de type `Image` n'affichera que sa couleur de fond.
 3. Ajouter la règle dans `data/rules/rules.json` :
    ```json
-   "monjeu": "mon-profil"
+   "monjeu": "profile-matrix"
    ```
-4. Rien à redémarrer : les deux fichiers sont rechargés à chaud.
+4. `rules.json` et les profils sont rechargés à chaud. En revanche, après installation,
+   l'agent lit `C:\ProgramData\LConnectAutoProfiler\data` : relancer
+   `.\Scripts\install-autostart.ps1` pour y propager le dépôt.
+
+### Format des profils
+
+Un profil est un export L-Connect décodé : la racine porte `Version`, `CreatedAt`,
+`Type` et `Datas[]`, chaque bloc étant identifié par `MainType`/`SubType` — ce dernier
+valant exactement le `ControllerTypeID` du matériel visé.
+
+Selon la version qui a produit l'export, `ScreenConfigJson` est stocké soit comme objet
+(2.1.20) soit comme chaîne (2.1.23) ; les deux sont acceptés.
+
+> [!WARNING]
+> Ne pas confondre un export avec une copie du *device store*
+> (`<profil>/device/<md5>/<md5>.0`). Ces copies sont l'état interne du service, pas une
+> source de profil : l'agent ne les lit pas.
 
 ## Coexistence avec L-Connect 3
 

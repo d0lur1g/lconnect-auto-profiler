@@ -35,11 +35,9 @@ var host = Host.CreateDefaultBuilder(args)
         services.AddSingleton<IWindowMonitor, Win32WindowMonitor>();
         services.AddSingleton<IProfileRuleEngine, ProfileRuleEngine>();
 
-        // Deux formats de profil cohabitent : copie du device store (natif du service)
-        // et export L-Connect décodé. Le routeur choisit d'après ce qui est sur le disque.
-        services.AddSingleton<DeviceStoreProfileParser>();
-        services.AddSingleton<JsonProfileParser>();
-        services.AddSingleton<IProfileParser, ProfileParserRouter>();
+        // Un seul format de profil : l'export L-Connect décodé (data/profiles/<nom>.json),
+        // produit par Scripts/import-profile.ps1.
+        services.AddSingleton<IProfileParser, JsonProfileParser>();
 
         // Résout à chaud le chemin HID courant de chaque contrôleur : celui gravé
         // dans un profil exporté devient faux dès un changement de port USB.
