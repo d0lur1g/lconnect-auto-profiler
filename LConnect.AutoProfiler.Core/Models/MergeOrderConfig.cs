@@ -4,8 +4,15 @@ public class MergeOrderConfig
 {
     /// <summary>
     /// Chemin du device GA II portant le MergeOrder (Metadata du nœud MainType=2).
+    /// Repli uniquement : le chemin réellement utilisé est résolu à chaud.
     /// </summary>
     public string DevicePath { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Type de contrôleur destinataire. Le MergeOrder est porté par le hub de
+    /// ventilateurs (SL-Infinity), pas par l'AIO.
+    /// </summary>
+    public int ControllerTypeId { get; set; } = ControllerTypeIds.SlInfinity;
 
     /// <summary>
     /// Ordre des devices transmis à l'endpoint MergeOrder (ex: [0,1,2,3]).

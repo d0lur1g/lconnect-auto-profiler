@@ -61,6 +61,21 @@ public sealed class ProfileRuleEngine : IProfileRuleEngine
 
     public string GetDefaultProfileName() => LoadRules().Default;
 
+    public IReadOnlyCollection<string> GetReferencedProfileNames()
+    {
+        var rules = LoadRules();
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        if (!string.IsNullOrEmpty(rules.Default))
+            names.Add(rules.Default);
+
+        foreach (var profileName in rules.Mappings.Values)
+            if (!string.IsNullOrEmpty(profileName))
+                names.Add(profileName);
+
+        return names;
+    }
+
     /// <summary>Invalide le cache pour forcer un rechargement au prochain appel.</summary>
     public void InvalidateCache()
     {
