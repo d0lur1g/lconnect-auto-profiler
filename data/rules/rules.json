@@ -1,27 +1,43 @@
 {
   "_comment": "Mapping process name (sans .exe, casse ignorée) → nom du profil dans data/profiles/",
+
+  "_pending_comment": [
+    "Les entrées de « _pending » visent des profils qui n'existent pas encore dans data/profiles/.",
+    "Elles sont conservées ici pour mémoire mais ne sont PAS appliquées : tant qu'un profil est absent,",
+    "l'application concernée retomberait sur « default ».",
+    "Pour en activer une : régler l'éclairage voulu dans L-Connect 3, exporter",
+    "(Profile → Export → Lighting & Fan Speed), décoder l'export vers data/profiles/<nom>.json,",
+    "puis déplacer la ligne de « _pending » vers « mappings »."
+  ],
+
   "default": "profile-cyberpunk-yellow",
+
   "mappings": {
+    "code": "profile-cyberpunk-yellow",
+    "explorer": "profile-cyberpunk-yellow",
+    "mmc": "profile-cyberpunk-yellow",
+    "taskmgr": "profile-cyberpunk-yellow",
+    "notepad": "profile-cyberpunk-pink",
+    "perplexity": "profile-cyberpunk-pink",
+    "syncsacksree": "profile-girl-boy"
+  },
+
+  "_pending": {
     "acrobat": "profile-red-white",
     "arc": "profile-rainbow-morph",
     "bcuninstaller": "profile-hell",
     "chrome": "profile-chrome",
     "cities": "profile-blue-light",
-    "code": "profile-cyberpunk-yellow",
     "cs2": "profile-counter-strike",
     "cyberpunk2077": "profile-cyberpunk-blue",
     "deezer": "profile-dynamic-voice",
     "everything": "profile-hell",
     "excel": "profile-jdownloader",
-    "explorer": "profile-cyberpunk-yellow",
     "jdownloader2": "profile-jdownloader",
     "l-connect 3": "profile-rainbow-morph",
     "lightroom": "profile-blue-light",
-    "mmc": "profile-cyberpunk-yellow",
-    "notepad": "profile-cyberpunk-pink",
     "notion": "profile-yellow-purple",
     "openconsole": "profile-matrix",
-    "perplexity": "profile-cyberpunk-pink",
     "photoshop": "profile-blue-dark",
     "plexamp": "profile-dynamic-voice",
     "potplayermini64": "profile-dynamic-voice",
@@ -29,8 +45,6 @@
     "premierepro": "profile-purple-yellow",
     "pwsh": "profile-matrix",
     "screentool": "profile-red-white",
-    "syncsacksree": "profile-girl-boy",
-    "taskmgr": "profile-cyberpunk-yellow",
     "vlc": "profile-dynamic-voice",
     "windowsterminal": "profile-matrix",
     "winword": "profile-cyberpunk-blue"
