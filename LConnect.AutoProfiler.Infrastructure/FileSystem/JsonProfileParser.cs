@@ -330,11 +330,15 @@ public sealed class JsonProfileParser : IProfileParser
             return;
         }
 
-        // Le profil exporté stocke un objet ; l'API attend une chaîne contenant ce JSON,
-        // sous forme compacte. On re-sérialise donc sans indentation.
-        var configJson = configNode.ToJsonString(CompactJson);
+        // L'API attend une chaîne contenant du JSON compact. Selon la version de
+        // L-Connect qui a produit l'export, le champ est déjà cette chaîne (2.1.23) ou
+        // l'objet correspondant (2.1.20). Confondre les deux produirait un double
+        // encodage, que le service accepte sans broncher mais n'affiche pas.
+        var configJson = configNode.GetValueKind() == System.Text.Json.JsonValueKind.String
+            ? configNode.GetValue<string>()
+            : configNode.ToJsonString(CompactJson);
 
-        WarnOnMissingScreenMedia(configNode);
+        WarnOnMissingScreenMedia(JsonNode.Parse(configJson));
 
         profile.Devices.Add(new DeviceConfig
         {
@@ -353,9 +357,9 @@ public sealed class JsonProfileParser : IProfileParser
     /// <c>%ProgramData%\Lian-Li\L-Connect 3\uploaded\wmsq\</c>. S'il a disparu, l'écran
     /// reste noir sans le moindre message — d'où cet avertissement explicite.
     /// </summary>
-    private void WarnOnMissingScreenMedia(JsonNode configNode)
+    private void WarnOnMissingScreenMedia(JsonNode? configNode)
     {
-        var screens = configNode["Screens"]?.AsArray();
+        var screens = configNode?["Screens"]?.AsArray();
         if (screens is null) return;
 
         foreach (var screen in screens)

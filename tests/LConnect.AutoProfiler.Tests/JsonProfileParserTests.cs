@@ -195,6 +195,36 @@ public class JsonProfileParserTests : IDisposable
             config.ScreenConfigJson);
     }
 
+    /// <summary>
+    /// Les exports 2.1.23 stockent ScreenConfigJson sous forme de chaîne, les 2.1.20
+    /// sous forme d'objet. Les deux doivent produire la même chaîne compacte : la
+    /// confusion donnerait un double encodage, accepté par le service mais jamais affiché.
+    /// </summary>
+    [Fact]
+    public async Task Un_ScreenConfigJson_deja_encode_en_chaine_n_est_pas_re_encode()
+    {
+        const string inner = """{"Style":"Full","Screens":[{"Theme":{"Type":"Effect","Effect":"Rain3D"}}]}""";
+
+        WriteProfile("p", new
+        {
+            Datas = new object[]
+            {
+                new
+                {
+                    MainType = 0,
+                    SubType  = ControllerTypeIds.Galahad2LcdV2,
+                    Metadata = "path",
+                    Data = new { ScreenConfigJson = inner }   // sérialisé comme chaîne JSON
+                }
+            }
+        });
+
+        var profile = await BuildParser().ParseProfileAsync("p");
+
+        Assert.Equal(inner,
+            Assert.Single(profile.Devices, d => d.DeviceType == "ScreenConfigJson").ScreenConfigJson);
+    }
+
     [Fact]
     public async Task Une_luminosite_hors_bornes_est_ramenee_dans_0_100()
     {

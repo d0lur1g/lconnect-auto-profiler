@@ -85,6 +85,9 @@ if ($exeSizeMb -lt 20) {
 }
 Write-Host "  Exécutable autonome : $exeSizeMb Mo."
 
+# Le dossier de données est remplacé, pas complété : une simple copie par-dessus
+# laisserait vivre les profils retirés du dépôt, et l'agent continuerait de les servir.
+Remove-Item $dataDir -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
 Copy-Item (Join-Path $repoRoot 'data\*') $dataDir -Recurse -Force
 
