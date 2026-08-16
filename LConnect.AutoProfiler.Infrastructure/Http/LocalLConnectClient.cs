@@ -46,6 +46,14 @@ public sealed class LocalLConnectClient : ILConnectApiClient
 
     public async Task ApplyAsync(DeviceConfig config)
     {
+        // Profils au format « device store » : la charge utile est déjà celle que le
+        // service persiste pour ce type, on la transmet sans la retoucher.
+        if (config.RawPayload is not null)
+        {
+            await SendAsync(config.ControllerTypeId, config.DeviceType, config.RawPayload);
+            return;
+        }
+
         object payload = config.DeviceType switch
         {
             "LightingSetting" => config.Settings

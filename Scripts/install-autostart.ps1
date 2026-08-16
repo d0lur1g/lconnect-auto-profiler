@@ -108,7 +108,17 @@ Write-Host "`n[3/4] Enregistrement de la tâche « $TaskName »…"
 $arguments = "--background --Logging:LogLevel:LConnect.AutoProfiler=Information"
 
 $action = New-ScheduledTaskAction -Execute $exe -Argument $arguments -WorkingDirectory $binDir
-$trigger  = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+# Deux déclencheurs : l'ouverture de session, et une répétition de sécurité toutes les
+# dix minutes. Combinée à MultipleInstancesPolicy = IgnoreNew, cette seconde source ne
+# crée jamais de doublon — elle se contente de relancer l'agent s'il n'est plus là.
+# Sans elle, une terminaison inopinée le laisserait absent jusqu'à la session suivante.
+$logonTrigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+
+$heartbeat = New-ScheduledTaskTrigger -Once -At (Get-Date).Date `
+    -RepetitionInterval (New-TimeSpan -Minutes 10)
+$heartbeat.Repetition.Duration = ''   # indéfiniment
+
+$trigger = @($logonTrigger, $heartbeat)
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" `
     -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet `

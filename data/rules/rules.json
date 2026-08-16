@@ -5,21 +5,26 @@
     "Les entrées de « _pending » visent des profils qui n'existent pas encore dans data/profiles/.",
     "Elles sont conservées ici pour mémoire mais ne sont PAS appliquées : tant qu'un profil est absent,",
     "l'application concernée retomberait sur « default ».",
-    "Pour en activer une : régler l'éclairage voulu dans L-Connect 3, exporter",
-    "(Profile → Export → Lighting & Fan Speed), décoder l'export vers data/profiles/<nom>.json,",
-    "puis déplacer la ligne de « _pending » vers « mappings »."
+    "Pour en activer une : déposer le profil dans data/profiles/ — soit une copie du device store",
+    "(<nom>/device/<md5>/<md5>.0), soit un export décodé (<nom>.json) — puis déplacer la ligne",
+    "de « _pending » vers « mappings »."
   ],
 
   "default": "profile-cyberpunk-yellow",
 
   "mappings": {
-    "code": "profile-cyberpunk-yellow",
+    "code": "profile-girl-boy",
     "explorer": "profile-cyberpunk-yellow",
     "mmc": "profile-cyberpunk-yellow",
     "taskmgr": "profile-cyberpunk-yellow",
     "notepad": "profile-cyberpunk-pink",
     "perplexity": "profile-cyberpunk-pink",
-    "syncsacksree": "profile-girl-boy"
+    "syncsacksree": "profile-girl-boy",
+
+    "openconsole": "profile-matrix",
+    "powershell": "profile-matrix",
+    "pwsh": "profile-matrix",
+    "windowsterminal": "profile-matrix"
   },
 
   "_pending": {
@@ -37,16 +42,12 @@
     "l-connect 3": "profile-rainbow-morph",
     "lightroom": "profile-blue-light",
     "notion": "profile-yellow-purple",
-    "openconsole": "profile-matrix",
     "photoshop": "profile-blue-dark",
     "plexamp": "profile-dynamic-voice",
     "potplayermini64": "profile-dynamic-voice",
-    "powershell": "profile-matrix",
     "premierepro": "profile-purple-yellow",
-    "pwsh": "profile-matrix",
     "screentool": "profile-red-white",
     "vlc": "profile-dynamic-voice",
-    "windowsterminal": "profile-matrix",
     "winword": "profile-cyberpunk-blue"
   }
 }

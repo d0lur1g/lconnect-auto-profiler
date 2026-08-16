@@ -52,11 +52,20 @@ public sealed class ProfileFileWatcher : IHostedService, IDisposable
     public Task StartAsync(CancellationToken cancellationToken)
     {
         var profilesDir = ResolvePath(_parserOptions.ProfilesDirectory);
+
+        // Exports décodés, à plat.
         Watch(profilesDir, "*.json", name =>
         {
             _parser.InvalidateProfileCache(name);
             _logger.LogInformation("Profil '{Name}' modifié — il sera relu au prochain usage.", name);
         });
+
+        // Copies du device store : arborescence <profil>/device/<md5>/<md5>.0
+        Watch(profilesDir, "*.0", name =>
+        {
+            _parser.InvalidateProfileCache(name);
+            _logger.LogInformation("Profil (device store) modifié — relecture au prochain usage.");
+        }, includeSubdirectories: true);
 
         var rulesFile = ResolvePath(_ruleOptions.RulesFile);
         var rulesDir  = Path.GetDirectoryName(rulesFile);
@@ -76,7 +85,8 @@ public sealed class ProfileFileWatcher : IHostedService, IDisposable
         return Task.CompletedTask;
     }
 
-    private void Watch(string directory, string filter, Action<string> onChanged)
+    private void Watch(string directory, string filter, Action<string> onChanged,
+                       bool includeSubdirectories = false)
     {
         if (!Directory.Exists(directory))
         {
@@ -86,7 +96,8 @@ public sealed class ProfileFileWatcher : IHostedService, IDisposable
 
         var watcher = new FileSystemWatcher(directory, filter)
         {
-            NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.Size
+            NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.Size,
+            IncludeSubdirectories = includeSubdirectories
         };
 
         // Un enregistrement produit souvent plusieurs événements ; l'invalidation étant

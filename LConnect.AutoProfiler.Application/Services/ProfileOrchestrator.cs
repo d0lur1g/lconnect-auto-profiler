@@ -165,57 +165,66 @@ public sealed class ProfileOrchestrator : BackgroundService
     }
 
     /// <summary>
-    /// Applique le profil dans l'ordre :
-    ///
-    ///   ÉTAPE 1 — Éclairage (GA II + AIO en parallèle)
-    ///     LightingSetting   (GA II)
-    ///     ScreenLEDLighting (AIO)
-    ///
-    ///   ÉTAPE 2 — MergeOrder (si présent dans le profil)
-    ///
-    ///   ÉTAPE 3 — Ventilateurs (GA II + AIO en parallèle)
-    ///     SetFanSpeed (GA II)
-    ///     PumpSpeed   (AIO)
-    ///     FanSpeed    (AIO)
-    ///
-    ///   ÉTAPE 4 — Écran GA II LCD, séquentiel
-    ///     ScreenRotation → ScreenBrightness → ScreenConfigJson
-    ///     La configuration passe en dernier : c'est elle qui relance le rendu de la page.
+    /// Applique le profil par étapes successives, chacune attendue avant la suivante.
+    /// Les deux formats de profil coexistent ici : le format d'export produit des types
+    /// groupés (<c>LightingSetting</c>, <c>SetFanSpeed</c>), le device store des types
+    /// unitaires (<c>LightingPort0..7</c>, <c>FanGroupSpeed0..3</c>) — le classement les
+    /// traite indifféremment.
     /// </summary>
     private async Task ApplyProfileAsync(LightingProfile profile)
     {
-        // Étape 1 : éclairage
-        var lightingDevices = profile.Devices
-            .Where(d => d.DeviceType is "LightingSetting" or "ScreenLEDLighting")
-            .ToList();
+        var stages = profile.Devices
+            .GroupBy(ApplyStage)
+            .OrderBy(group => group.Key);
 
-        if (lightingDevices.Count > 0)
-            await Task.WhenAll(lightingDevices.Select(d => _apiClient.ApplyAsync(d)));
-
-        // Étape 2 : MergeOrder
-        if (profile.MergeOrder is not null)
+        foreach (var stage in stages)
         {
-            var devicePath = profile.MergeOrder.DevicePath ?? string.Empty;
-            await _apiClient.SendMergeOrderAsync(devicePath, profile.MergeOrder);
-        }
+            // Les appareils d'une même étape sont indépendants : rien n'impose de les
+            // sérialiser entre eux.
+            await Task.WhenAll(stage.Select(device => _apiClient.ApplyAsync(device)));
 
-        // Étape 3 : ventilateurs
-        var fanDevices = profile.Devices
-            .Where(d => d.DeviceType is "SetFanSpeed" or "PumpSpeed" or "FanSpeed")
-            .ToList();
-
-        if (fanDevices.Count > 0)
-            await Task.WhenAll(fanDevices.Select(d => _apiClient.ApplyAsync(d)));
-
-        // Étape 4 : écran
-        foreach (var type in ScreenApplyOrder)
-        {
-            var device = profile.Devices.FirstOrDefault(d => d.DeviceType == type);
-            if (device is not null)
-                await _apiClient.ApplyAsync(device);
+            // Le MergeOrder du format d'export vit hors de la liste des appareils.
+            if (stage.Key == StageTopology && profile.MergeOrder is not null)
+                await _apiClient.SendMergeOrderAsync(
+                    profile.MergeOrder.DevicePath ?? string.Empty, profile.MergeOrder);
         }
     }
 
-    private static readonly string[] ScreenApplyOrder =
-        ["ScreenRotation", "ScreenBrightness", "ScreenConfigJson"];
+    private const int StageTopology         = 0;   // nombre de ventilateurs, ordre de fusion
+    private const int StageLighting         = 1;
+    private const int StageFans             = 2;
+    private const int StageScreenRotation   = 3;
+    private const int StageScreenBrightness = 4;
+    private const int StageScreenConfig     = 5;
+    private const int StageUnknown          = 6;
+
+    /// <summary>
+    /// Étape à laquelle appartient un type de réglage. La topologie passe en premier —
+    /// elle conditionne le nombre de LED par port — et le contenu de l'écran en dernier :
+    /// <c>ScreenConfigJson</c> relance le rendu de la page, autant qu'il voie l'état final.
+    /// Les trois réglages d'écran ont chacun leur étape, l'ordre entre eux comptant.
+    /// </summary>
+    private static int ApplyStage(DeviceConfig device)
+    {
+        var type = device.DeviceType;
+
+        if (type is "FanQuantity" or "MergeOrder")
+            return StageTopology;
+
+        if (type is "LightingSetting" or "ScreenLEDLighting" or "FanLEDLighting"
+            || type.StartsWith("LightingPort", StringComparison.Ordinal))
+            return StageLighting;
+
+        if (type is "SetFanSpeed" or "PumpSpeed" or "FanSpeed"
+            || type.StartsWith("FanGroupSpeed", StringComparison.Ordinal))
+            return StageFans;
+
+        return type switch
+        {
+            "ScreenRotation"   => StageScreenRotation,
+            "ScreenBrightness" => StageScreenBrightness,
+            "ScreenConfigJson" => StageScreenConfig,
+            _                  => StageUnknown
+        };
+    }
 }
