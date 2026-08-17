@@ -1,0 +1,139 @@
+Frame 335: Packet, 86 bytes on wire (688 bits), 86 bytes captured (688 bits) on interface \Device\NPF_Loopback, id 0
+    Section number: 1
+    Interface id: 0 (\Device\NPF_Loopback)
+        Interface name: \Device\NPF_Loopback
+        Interface description: Adapter for loopback traffic capture
+    Encapsulation type: NULL/Loopback (15)
+    Arrival Time: May 16, 2026 20:34:38.833235900 Paris, Madrid (heure d’été)
+    UTC Arrival Time: May 16, 2026 18:34:38.833235900 UTC
+    Epoch Arrival Time: 1778956478.833235900
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 28.900 microseconds]
+    [Time delta from previous displayed frame: 45.400 microseconds]
+    [Time since reference or first frame: 1.406221400 seconds]
+    Frame Number: 335
+    Frame Length: 86 bytes (688 bits)
+    Capture Length: 86 bytes (688 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: null:ip:tcp:http:json]
+    Character encoding: ASCII (0)
+    [Coloring Rule Name: HTTP]
+    [Coloring Rule String: http || tcp.port == 80 || http2]
+Null/Loopback
+    Family: IP (2)
+Internet Protocol Version 4, Src: 127.0.0.1, Dst: 127.0.0.1
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 82
+    Identification: 0xa75c (42844)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x9547 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 127.0.0.1
+    Destination Address: 127.0.0.1
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 10745, Dst Port: 11021, Seq: 11041, Ack: 7279, Len: 42
+    Source Port: 10745
+    Destination Port: 11021
+    [Stream index: 0]
+    [Stream Packet Number: 261]
+    [Conversation completeness: Incomplete (12)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..0. = SYN-ACK: Absent
+        .... ...0 = SYN: Absent
+        [Completeness Flags: ··DA··]
+    [TCP Segment Len: 42]
+    Sequence Number: 11041    (relative sequence number)
+    Sequence Number (raw): 1710678094
+    [Next Sequence Number: 11083    (relative sequence number)]
+    Acknowledgment Number: 7279    (relative ack number)
+    Acknowledgment number (raw): 3620078718
+    0101 .... = Header Length: 20 bytes (5)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 255
+    [Calculated window size: 255]
+    [Window size scaling factor: -1 (unknown)]
+    Checksum: 0x0052 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    [Timestamps]
+        [Time since first frame in this TCP stream: 1.406221400 seconds]
+        [Time since previous frame in this TCP stream: 28.900 microseconds]
+    [SEQ/ACK analysis]
+        [Bytes in flight: 42]
+        [Bytes sent since last PSH flag: 42]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (42 bytes)
+    TCP segment data (42 bytes)
+[2 Reassembled TCP Segments (337 bytes): #331(295), #335(42)]
+    [Frame: 331, payload: 0-294 (295 bytes)]
+    [Frame: 335, payload: 295-336 (42 bytes)]
+    [Segment count: 2]
+    [Reassembled TCP length: 337]
+    [Reassembled TCP Data […]: 504f5354202f3f616374696f6e3d44657669636526646576696365506174683d584677253266584768705a434e32615752664d4451784e695a77615752664e7a4d354e535a74615638774d534d344a6d4a694d47497a4f44676d4d4359774d444177493373305a44466]
+Hypertext Transfer Protocol
+    POST /?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JmJiMGIzODgmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=SyncScreenImage HTTP/1.1\r\n
+        Request Method: POST
+        Request URI: /?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JmJiMGIzODgmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=SyncScreenImage
+            Request URI Path: /
+            Request URI Query: action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JmJiMGIzODgmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=SyncScreenImage
+                Request URI Query Parameter: action=Device
+                Request URI Query Parameter: devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JmJiMGIzODgmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9
+                Request URI Query Parameter: type=SyncScreenImage
+        Request Version: HTTP/1.1
+    Content-Type: application/json;charset=UTF-8\r\n
+    Host: 127.0.0.1:11021\r\n
+    Content-Length: 42\r\n
+        [Content length: 42]
+    Expect: 100-continue\r\n
+    \r\n
+    [Response in frame: 337]
+    [Full request URI: http://127.0.0.1:11021/?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JmJiMGIzODgmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=SyncScreenImage]
+    File Data: 42 bytes
+JavaScript Object Notation: application/json
+    Object
+        Member: Address
+            [Path with value: /Address:2068136460288]
+            [Member with value: Address:2068136460288]
+            Number value: 2068136460288
+            Key: Address
+            [Path: /Address]
+        Member: ProcessId
+            [Path with value: /ProcessId:4376]
+            [Member with value: ProcessId:4376]
+            Number value: 4376
+            Key: ProcessId
+            [Path: /ProcessId]
+
+
+0000   02 00 00 00 45 00 00 52 a7 5c 40 00 40 06 95 47   ....E..R.\@.@..G
+0010   7f 00 00 01 7f 00 00 01 29 f9 2b 0d 65 f6 e0 4e   ........).+.e..N
+0020   d7 c6 04 7e 50 18 00 ff 00 52 00 00 7b 22 41 64   ...~P....R..{"Ad
+0030   64 72 65 73 73 22 3a 32 30 36 38 31 33 36 34 36   dress":206813646
+0040   30 32 38 38 2c 22 50 72 6f 63 65 73 73 49 64 22   0288,"ProcessId"
+0050   3a 34 33 37 36 7d                                 :4376}

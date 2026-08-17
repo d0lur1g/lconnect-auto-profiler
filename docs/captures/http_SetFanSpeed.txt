@@ -1,0 +1,260 @@
+Frame 2534: Packet, 340 bytes on wire (2720 bits), 340 bytes captured (2720 bits) on interface \Device\NPF_Loopback, id 0
+    Section number: 1
+    Interface id: 0 (\Device\NPF_Loopback)
+        Interface name: \Device\NPF_Loopback
+        Interface description: Adapter for loopback traffic capture
+    Encapsulation type: NULL/Loopback (15)
+    Arrival Time: May 16, 2026 20:38:42.284368300 Paris, Madrid (heure d’été)
+    UTC Arrival Time: May 16, 2026 18:38:42.284368300 UTC
+    Epoch Arrival Time: 1778956722.284368300
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 18.900 microseconds]
+    [Time delta from previous displayed frame: 34.000 microseconds]
+    [Time since reference or first frame: 11.809983300 seconds]
+    Frame Number: 2534
+    Frame Length: 340 bytes (2720 bits)
+    Capture Length: 340 bytes (2720 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: null:ip:tcp:http:json]
+    Character encoding: ASCII (0)
+    [Coloring Rule Name: HTTP]
+    [Coloring Rule String: http || tcp.port == 80 || http2]
+Null/Loopback
+    Family: IP (2)
+Internet Protocol Version 4, Src: 127.0.0.1, Dst: 127.0.0.1
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 336
+    Identification: 0x7960 (31072)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0xc245 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 127.0.0.1
+    Destination Address: 127.0.0.1
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 10794, Dst Port: 11021, Seq: 86412, Ack: 55606, Len: 296
+    Source Port: 10794
+    Destination Port: 11021
+    [Stream index: 0]
+    [Stream Packet Number: 2019]
+    [Conversation completeness: Incomplete (12)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..0. = SYN-ACK: Absent
+        .... ...0 = SYN: Absent
+        [Completeness Flags: ··DA··]
+    [TCP Segment Len: 296]
+    Sequence Number: 86412    (relative sequence number)
+    Sequence Number (raw): 2190623560
+    [Next Sequence Number: 86708    (relative sequence number)]
+    Acknowledgment Number: 55606    (relative ack number)
+    Acknowledgment number (raw): 3278087401
+    0101 .... = Header Length: 20 bytes (5)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 232
+    [Calculated window size: 232]
+    [Window size scaling factor: -1 (unknown)]
+    Checksum: 0xcb1b [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    [Timestamps]
+        [Time since first frame in this TCP stream: 11.809983300 seconds]
+        [Time since previous frame in this TCP stream: 18.900 microseconds]
+    [SEQ/ACK analysis]
+        [Bytes in flight: 296]
+        [Bytes sent since last PSH flag: 296]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (296 bytes)
+    TCP segment data (296 bytes)
+[2 Reassembled TCP Segments (596 bytes): #2530(300), #2534(296)]
+    [Frame: 2530, payload: 0-299 (300 bytes)]
+    [Frame: 2534, payload: 300-595 (296 bytes)]
+    [Segment count: 2]
+    [Reassembled TCP length: 596]
+    [Reassembled TCP Data […]: 504f5354202f3f616374696f6e3d44657669636526646576696365506174683d584677253266584768705a434e32615752664d474e6d4d695a7761575266595445774d695a74615638774d534d354a6a4d354e47526a5a5463794a6a416d4d4441774d434e374e47517]
+Hypertext Transfer Protocol
+    POST /?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMGNmMiZwaWRfYTEwMiZtaV8wMSM5JjM5NGRjZTcyJjAmMDAwMCN7NGQxZTU1YjItZjE2Zi0xMWNmLTg4Y2ItMDAxMTExMDAwMDMwfQ%3d%3d&type=SetFanSpeed HTTP/1.1\r\n
+        Request Method: POST
+        Request URI: /?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMGNmMiZwaWRfYTEwMiZtaV8wMSM5JjM5NGRjZTcyJjAmMDAwMCN7NGQxZTU1YjItZjE2Zi0xMWNmLTg4Y2ItMDAxMTExMDAwMDMwfQ%3d%3d&type=SetFanSpeed
+            Request URI Path: /
+            Request URI Query: action=Device&devicePath=XFw%2fXGhpZCN2aWRfMGNmMiZwaWRfYTEwMiZtaV8wMSM5JjM5NGRjZTcyJjAmMDAwMCN7NGQxZTU1YjItZjE2Zi0xMWNmLTg4Y2ItMDAxMTExMDAwMDMwfQ%3d%3d&type=SetFanSpeed
+                Request URI Query Parameter: action=Device
+                Request URI Query Parameter: devicePath=XFw%2fXGhpZCN2aWRfMGNmMiZwaWRfYTEwMiZtaV8wMSM5JjM5NGRjZTcyJjAmMDAwMCN7NGQxZTU1YjItZjE2Zi0xMWNmLTg4Y2ItMDAxMTExMDAwMDMwfQ%3d%3d
+                Request URI Query Parameter: type=SetFanSpeed
+        Request Version: HTTP/1.1
+    Content-Type: application/json;charset=UTF-8\r\n
+    Host: 127.0.0.1:11021\r\n
+    Content-Length: 296\r\n
+        [Content length: 296]
+    Expect: 100-continue\r\n
+    \r\n
+    [Response in frame: 2536]
+    [Full request URI: http://127.0.0.1:11021/?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMGNmMiZwaWRfYTEwMiZtaV8wMSM5JjM5NGRjZTcyJjAmMDAwMCN7NGQxZTU1YjItZjE2Zi0xMWNmLTg4Y2ItMDAxMTExMDAwMDMwfQ%3d%3d&type=SetFanSpeed]
+    File Data: 296 bytes
+JavaScript Object Notation: application/json
+    Array
+        Object
+            Member: FanGroupIndex
+                [Path with value: /[]/FanGroupIndex:0]
+                [Member with value: FanGroupIndex:0]
+                Number value: 0
+                Key: FanGroupIndex
+                [Path: /[]/FanGroupIndex]
+            Member: Config
+                Object
+                    Member: MaxSpeed
+                        [Path with value: /[]/Config/MaxSpeed:2100]
+                        [Member with value: MaxSpeed:2100]
+                        Number value: 2100
+                        Key: MaxSpeed
+                        [Path: /[]/Config/MaxSpeed]
+                    Member: Reference
+                        [Path with value: /[]/Config/Reference:0]
+                        [Member with value: Reference:0]
+                        Number value: 0
+                        Key: Reference
+                        [Path: /[]/Config/Reference]
+                    Member: Phases
+                        Array
+                            Object
+                                Member: Temperature
+                                    [Path with value: /[]/Config/Phases/[]/Temperature:0]
+                                    [Member with value: Temperature:0]
+                                    Number value: 0
+                                    Key: Temperature
+                                    [Path: /[]/Config/Phases/[]/Temperature]
+                                Member: Speed
+                                    [Path with value: /[]/Config/Phases/[]/Speed:210]
+                                    [Member with value: Speed:210]
+                                    Number value: 210
+                                    Key: Speed
+                                    [Path: /[]/Config/Phases/[]/Speed]
+                            Object
+                                Member: Temperature
+                                    [Path with value: /[]/Config/Phases/[]/Temperature:25]
+                                    [Member with value: Temperature:25]
+                                    Number value: 25
+                                    Key: Temperature
+                                    [Path: /[]/Config/Phases/[]/Temperature]
+                                Member: Speed
+                                    [Path with value: /[]/Config/Phases/[]/Speed:2100]
+                                    [Member with value: Speed:2100]
+                                    Number value: 2100
+                                    Key: Speed
+                                    [Path: /[]/Config/Phases/[]/Speed]
+                            Object
+                                Member: Temperature
+                                    [Path with value: /[]/Config/Phases/[]/Temperature:40]
+                                    [Member with value: Temperature:40]
+                                    Number value: 40
+                                    Key: Temperature
+                                    [Path: /[]/Config/Phases/[]/Temperature]
+                                Member: Speed
+                                    [Path with value: /[]/Config/Phases/[]/Speed:2100]
+                                    [Member with value: Speed:2100]
+                                    Number value: 2100
+                                    Key: Speed
+                                    [Path: /[]/Config/Phases/[]/Speed]
+                            Object
+                                Member: Temperature
+                                    [Path with value: /[]/Config/Phases/[]/Temperature:55]
+                                    [Member with value: Temperature:55]
+                                    Number value: 55
+                                    Key: Temperature
+                                    [Path: /[]/Config/Phases/[]/Temperature]
+                                Member: Speed
+                                    [Path with value: /[]/Config/Phases/[]/Speed:2100]
+                                    [Member with value: Speed:2100]
+                                    Number value: 2100
+                                    Key: Speed
+                                    [Path: /[]/Config/Phases/[]/Speed]
+                            Object
+                                Member: Temperature
+                                    [Path with value: /[]/Config/Phases/[]/Temperature:70]
+                                    [Member with value: Temperature:70]
+                                    Number value: 70
+                                    Key: Temperature
+                                    [Path: /[]/Config/Phases/[]/Temperature]
+                                Member: Speed
+                                    [Path with value: /[]/Config/Phases/[]/Speed:2100]
+                                    [Member with value: Speed:2100]
+                                    Number value: 2100
+                                    Key: Speed
+                                    [Path: /[]/Config/Phases/[]/Speed]
+                            Object
+                                Member: Temperature
+                                    [Path with value: /[]/Config/Phases/[]/Temperature:90]
+                                    [Member with value: Temperature:90]
+                                    Number value: 90
+                                    Key: Temperature
+                                    [Path: /[]/Config/Phases/[]/Temperature]
+                                Member: Speed
+                                    [Path with value: /[]/Config/Phases/[]/Speed:2100]
+                                    [Member with value: Speed:2100]
+                                    Number value: 2100
+                                    Key: Speed
+                                    [Path: /[]/Config/Phases/[]/Speed]
+                            Object
+                                Member: Temperature
+                                    [Path with value: /[]/Config/Phases/[]/Temperature:100]
+                                    [Member with value: Temperature:100]
+                                    Number value: 100
+                                    Key: Temperature
+                                    [Path: /[]/Config/Phases/[]/Temperature]
+                                Member: Speed
+                                    [Path with value: /[]/Config/Phases/[]/Speed:2100]
+                                    [Member with value: Speed:2100]
+                                    Number value: 2100
+                                    Key: Speed
+                                    [Path: /[]/Config/Phases/[]/Speed]
+                        Key: Phases
+                        [Path: /[]/Config/Phases]
+                Key: Config
+                [Path: /[]/Config]
+
+0000   02 00 00 00 45 00 01 50 79 60 40 00 40 06 c2 45   ....E..Py`@.@..E
+0010   7f 00 00 01 7f 00 00 01 2a 2a 2b 0d 82 92 43 48   ........**+...CH
+0020   c3 63 a4 e9 50 18 00 e8 cb 1b 00 00 5b 7b 22 46   .c..P.......[{"F
+0030   61 6e 47 72 6f 75 70 49 6e 64 65 78 22 3a 30 2c   anGroupIndex":0,
+0040   22 43 6f 6e 66 69 67 22 3a 7b 22 4d 61 78 53 70   "Config":{"MaxSp
+0050   65 65 64 22 3a 32 31 30 30 2c 22 52 65 66 65 72   eed":2100,"Refer
+0060   65 6e 63 65 22 3a 30 2c 22 50 68 61 73 65 73 22   ence":0,"Phases"
+0070   3a 5b 7b 22 54 65 6d 70 65 72 61 74 75 72 65 22   :[{"Temperature"
+0080   3a 30 2c 22 53 70 65 65 64 22 3a 32 31 30 7d 2c   :0,"Speed":210},
+0090   7b 22 54 65 6d 70 65 72 61 74 75 72 65 22 3a 32   {"Temperature":2
+00a0   35 2c 22 53 70 65 65 64 22 3a 32 31 30 30 7d 2c   5,"Speed":2100},
+00b0   7b 22 54 65 6d 70 65 72 61 74 75 72 65 22 3a 34   {"Temperature":4
+00c0   30 2c 22 53 70 65 65 64 22 3a 32 31 30 30 7d 2c   0,"Speed":2100},
+00d0   7b 22 54 65 6d 70 65 72 61 74 75 72 65 22 3a 35   {"Temperature":5
+00e0   35 2c 22 53 70 65 65 64 22 3a 32 31 30 30 7d 2c   5,"Speed":2100},
+00f0   7b 22 54 65 6d 70 65 72 61 74 75 72 65 22 3a 37   {"Temperature":7
+0100   30 2c 22 53 70 65 65 64 22 3a 32 31 30 30 7d 2c   0,"Speed":2100},
+0110   7b 22 54 65 6d 70 65 72 61 74 75 72 65 22 3a 39   {"Temperature":9
+0120   30 2c 22 53 70 65 65 64 22 3a 32 31 30 30 7d 2c   0,"Speed":2100},
+0130   7b 22 54 65 6d 70 65 72 61 74 75 72 65 22 3a 31   {"Temperature":1
+0140   30 30 2c 22 53 70 65 65 64 22 3a 32 31 30 30 7d   00,"Speed":2100}
+0150   5d 7d 7d 5d                                       ]}}]

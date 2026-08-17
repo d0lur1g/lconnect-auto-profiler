@@ -1,0 +1,2388 @@
+Frame 1353: Packet, 3637 bytes on wire (29096 bits), 3637 bytes captured (29096 bits) on interface \Device\NPF_Loopback, id 0
+    Section number: 1
+    Interface id: 0 (\Device\NPF_Loopback)
+        Interface name: \Device\NPF_Loopback
+        Interface description: Adapter for loopback traffic capture
+    Encapsulation type: NULL/Loopback (15)
+    Arrival Time: May 16, 2026 18:07:19.571070100 Paris, Madrid (heure d’été)
+    UTC Arrival Time: May 16, 2026 16:07:19.571070100 UTC
+    Epoch Arrival Time: 1778947639.571070100
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 8.200 microseconds]
+    [Time delta from previous displayed frame: 35.700 microseconds]
+    [Time since reference or first frame: 7.723386900 seconds]
+    Frame Number: 1353
+    Frame Length: 3637 bytes (29096 bits)
+    Capture Length: 3637 bytes (29096 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: null:ip:tcp:http:json]
+    Character encoding: ASCII (0)
+    [Coloring Rule Name: HTTP]
+    [Coloring Rule String: http || tcp.port == 80 || http2]
+Null/Loopback
+    Family: IP (2)
+Internet Protocol Version 4, Src: 127.0.0.1, Dst: 127.0.0.1
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 3633
+    Identification: 0x6f70 (28528)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0xbf54 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 127.0.0.1
+    Destination Address: 127.0.0.1
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 2952, Dst Port: 11021, Seq: 23786, Ack: 20197, Len: 3593
+    Source Port: 2952
+    Destination Port: 11021
+    [Stream index: 0]
+    [Stream Packet Number: 549]
+    [Conversation completeness: Incomplete (12)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..0. = SYN-ACK: Absent
+        .... ...0 = SYN: Absent
+        [Completeness Flags: ··DA··]
+    [TCP Segment Len: 3593]
+    Sequence Number: 23786    (relative sequence number)
+    Sequence Number (raw): 66431650
+    [Next Sequence Number: 27379    (relative sequence number)]
+    Acknowledgment Number: 20197    (relative ack number)
+    Acknowledgment number (raw): 129099596
+    0101 .... = Header Length: 20 bytes (5)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 230
+    [Calculated window size: 230]
+    [Window size scaling factor: -1 (unknown)]
+    Checksum: 0x47a4 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    [Timestamps]
+        [Time since first frame in this TCP stream: 7.723386900 seconds]
+        [Time since previous frame in this TCP stream: 8.200 microseconds]
+    [SEQ/ACK analysis]
+        [Bytes in flight: 3593]
+        [Bytes sent since last PSH flag: 3593]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (3593 bytes)
+    TCP segment data (3593 bytes)
+[2 Reassembled TCP Segments (3898 bytes): #1349(305), #1353(3593)]
+    [Frame: 1349, payload: 0-304 (305 bytes)]
+    [Frame: 1353, payload: 305-3897 (3593 bytes)]
+    [Segment count: 2]
+    [Reassembled TCP length: 3898]
+    [Reassembled TCP Data […]: 504f5354202f3f616374696f6e3d44657669636526646576696365506174683d584677253266584768705a434e32615752664d474e6d4d695a7761575266595445774d695a74615638774d534d354a6a4d354e47526a5a5463794a6a416d4d4441774d434e374e47517]
+Hypertext Transfer Protocol
+    POST /?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMGNmMiZwaWRfYTEwMiZtaV8wMSM5JjM5NGRjZTcyJjAmMDAwMCN7NGQxZTU1YjItZjE2Zi0xMWNmLTg4Y2ItMDAxMTExMDAwMDMwfQ%3d%3d&type=LightingSetting HTTP/1.1\r\n
+        Request Method: POST
+        Request URI: /?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMGNmMiZwaWRfYTEwMiZtaV8wMSM5JjM5NGRjZTcyJjAmMDAwMCN7NGQxZTU1YjItZjE2Zi0xMWNmLTg4Y2ItMDAxMTExMDAwMDMwfQ%3d%3d&type=LightingSetting
+            Request URI Path: /
+            Request URI Query: action=Device&devicePath=XFw%2fXGhpZCN2aWRfMGNmMiZwaWRfYTEwMiZtaV8wMSM5JjM5NGRjZTcyJjAmMDAwMCN7NGQxZTU1YjItZjE2Zi0xMWNmLTg4Y2ItMDAxMTExMDAwMDMwfQ%3d%3d&type=LightingSetting
+                Request URI Query Parameter: action=Device
+                Request URI Query Parameter: devicePath=XFw%2fXGhpZCN2aWRfMGNmMiZwaWRfYTEwMiZtaV8wMSM5JjM5NGRjZTcyJjAmMDAwMCN7NGQxZTU1YjItZjE2Zi0xMWNmLTg4Y2ItMDAxMTExMDAwMDMwfQ%3d%3d
+                Request URI Query Parameter: type=LightingSetting
+        Request Version: HTTP/1.1
+    Content-Type: application/json;charset=UTF-8\r\n
+    Host: 127.0.0.1:11021\r\n
+    Content-Length: 3593\r\n
+        [Content length: 3593]
+    Expect: 100-continue\r\n
+    \r\n
+    [Response in frame: 1381]
+    [Full request URI: http://127.0.0.1:11021/?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMGNmMiZwaWRfYTEwMiZtaV8wMSM5JjM5NGRjZTcyJjAmMDAwMCN7NGQxZTU1YjItZjE2Zi0xMWNmLTg4Y2ItMDAxMTExMDAwMDMwfQ%3d%3d&type=LightingSetting]
+    File Data: 3593 bytes
+JavaScript Object Notation: application/json
+    Array
+        Object
+            Member: Port
+                [Path with value: /[]/Port:0]
+                [Member with value: Port:0]
+                Number value: 0
+                Key: Port
+                [Path: /[]/Port]
+            Member: Mode
+                [Path with value: /[]/Mode:52]
+                [Member with value: Mode:52]
+                Number value: 52
+                Key: Mode
+                [Path: /[]/Mode]
+            Member: Speed
+                [Path with value: /[]/Speed:1]
+                [Member with value: Speed:1]
+                Number value: 1
+                Key: Speed
+                [Path: /[]/Speed]
+            Member: Direction
+                [Path with value: /[]/Direction:0]
+                [Member with value: Direction:0]
+                Number value: 0
+                Key: Direction
+                [Path: /[]/Direction]
+            Member: Brightness
+                [Path with value: /[]/Brightness:0]
+                [Member with value: Brightness:0]
+                Number value: 0
+                Key: Brightness
+                [Path: /[]/Brightness]
+            Member: Colors
+                Array
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:176]
+                            [Member with value: R:176]
+                            Number value: 176
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:38]
+                            [Member with value: G:38]
+                            Number value: 38
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0.434153676]
+                            [Member with value: ScR:0.434153676]
+                            Number value: 0.434153676
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.0193823632]
+                            [Member with value: ScG:0.0193823632]
+                            Number value: 0.0193823632
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:255]
+                            [Member with value: G:255]
+                            Number value: 255
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:1]
+                            [Member with value: ScG:1]
+                            Number value: 1
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:255]
+                            [Member with value: R:255]
+                            Number value: 255
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:0]
+                            [Member with value: G:0]
+                            Number value: 0
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:127]
+                            [Member with value: B:127]
+                            Number value: 127
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:1]
+                            [Member with value: ScR:1]
+                            Number value: 1
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0]
+                            [Member with value: ScG:0]
+                            Number value: 0
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:0.212230757]
+                            [Member with value: ScB:0.212230757]
+                            Number value: 0.212230757
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:71]
+                            [Member with value: G:71]
+                            Number value: 71
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.063010022]
+                            [Member with value: ScG:0.063010022]
+                            Number value: 0.063010022
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                Key: Colors
+                [Path: /[]/Colors]
+        Object
+            Member: Port
+                [Path with value: /[]/Port:1]
+                [Member with value: Port:1]
+                Number value: 1
+                Key: Port
+                [Path: /[]/Port]
+            Member: Mode
+                [Path with value: /[]/Mode:73]
+                [Member with value: Mode:73]
+                Number value: 73
+                Key: Mode
+                [Path: /[]/Mode]
+            Member: Speed
+                [Path with value: /[]/Speed:255]
+                [Member with value: Speed:255]
+                Number value: 255
+                Key: Speed
+                [Path: /[]/Speed]
+            Member: Direction
+                [Path with value: /[]/Direction:0]
+                [Member with value: Direction:0]
+                Number value: 0
+                Key: Direction
+                [Path: /[]/Direction]
+            Member: Brightness
+                [Path with value: /[]/Brightness:0]
+                [Member with value: Brightness:0]
+                Number value: 0
+                Key: Brightness
+                [Path: /[]/Brightness]
+            Member: Colors
+                Array
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:176]
+                            [Member with value: R:176]
+                            Number value: 176
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:38]
+                            [Member with value: G:38]
+                            Number value: 38
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0.434153676]
+                            [Member with value: ScR:0.434153676]
+                            Number value: 0.434153676
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.0193823632]
+                            [Member with value: ScG:0.0193823632]
+                            Number value: 0.0193823632
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:255]
+                            [Member with value: G:255]
+                            Number value: 255
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:1]
+                            [Member with value: ScG:1]
+                            Number value: 1
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:255]
+                            [Member with value: R:255]
+                            Number value: 255
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:0]
+                            [Member with value: G:0]
+                            Number value: 0
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:127]
+                            [Member with value: B:127]
+                            Number value: 127
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:1]
+                            [Member with value: ScR:1]
+                            Number value: 1
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0]
+                            [Member with value: ScG:0]
+                            Number value: 0
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:0.212230757]
+                            [Member with value: ScB:0.212230757]
+                            Number value: 0.212230757
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:71]
+                            [Member with value: G:71]
+                            Number value: 71
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.063010022]
+                            [Member with value: ScG:0.063010022]
+                            Number value: 0.063010022
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                Key: Colors
+                [Path: /[]/Colors]
+        Object
+            Member: Port
+                [Path with value: /[]/Port:2]
+                [Member with value: Port:2]
+                Number value: 2
+                Key: Port
+                [Path: /[]/Port]
+            Member: Mode
+                [Path with value: /[]/Mode:52]
+                [Member with value: Mode:52]
+                Number value: 52
+                Key: Mode
+                [Path: /[]/Mode]
+            Member: Speed
+                [Path with value: /[]/Speed:1]
+                [Member with value: Speed:1]
+                Number value: 1
+                Key: Speed
+                [Path: /[]/Speed]
+            Member: Direction
+                [Path with value: /[]/Direction:0]
+                [Member with value: Direction:0]
+                Number value: 0
+                Key: Direction
+                [Path: /[]/Direction]
+            Member: Brightness
+                [Path with value: /[]/Brightness:0]
+                [Member with value: Brightness:0]
+                Number value: 0
+                Key: Brightness
+                [Path: /[]/Brightness]
+            Member: Colors
+                Array
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:176]
+                            [Member with value: R:176]
+                            Number value: 176
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:38]
+                            [Member with value: G:38]
+                            Number value: 38
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0.434153676]
+                            [Member with value: ScR:0.434153676]
+                            Number value: 0.434153676
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.0193823632]
+                            [Member with value: ScG:0.0193823632]
+                            Number value: 0.0193823632
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:255]
+                            [Member with value: G:255]
+                            Number value: 255
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:1]
+                            [Member with value: ScG:1]
+                            Number value: 1
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:255]
+                            [Member with value: R:255]
+                            Number value: 255
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:0]
+                            [Member with value: G:0]
+                            Number value: 0
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:127]
+                            [Member with value: B:127]
+                            Number value: 127
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:1]
+                            [Member with value: ScR:1]
+                            Number value: 1
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0]
+                            [Member with value: ScG:0]
+                            Number value: 0
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:0.212230757]
+                            [Member with value: ScB:0.212230757]
+                            Number value: 0.212230757
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:71]
+                            [Member with value: G:71]
+                            Number value: 71
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.063010022]
+                            [Member with value: ScG:0.063010022]
+                            Number value: 0.063010022
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                Key: Colors
+                [Path: /[]/Colors]
+        Object
+            Member: Port
+                [Path with value: /[]/Port:3]
+                [Member with value: Port:3]
+                Number value: 3
+                Key: Port
+                [Path: /[]/Port]
+            Member: Mode
+                [Path with value: /[]/Mode:73]
+                [Member with value: Mode:73]
+                Number value: 73
+                Key: Mode
+                [Path: /[]/Mode]
+            Member: Speed
+                [Path with value: /[]/Speed:255]
+                [Member with value: Speed:255]
+                Number value: 255
+                Key: Speed
+                [Path: /[]/Speed]
+            Member: Direction
+                [Path with value: /[]/Direction:0]
+                [Member with value: Direction:0]
+                Number value: 0
+                Key: Direction
+                [Path: /[]/Direction]
+            Member: Brightness
+                [Path with value: /[]/Brightness:0]
+                [Member with value: Brightness:0]
+                Number value: 0
+                Key: Brightness
+                [Path: /[]/Brightness]
+            Member: Colors
+                Array
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:176]
+                            [Member with value: R:176]
+                            Number value: 176
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:38]
+                            [Member with value: G:38]
+                            Number value: 38
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0.434153676]
+                            [Member with value: ScR:0.434153676]
+                            Number value: 0.434153676
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.0193823632]
+                            [Member with value: ScG:0.0193823632]
+                            Number value: 0.0193823632
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:255]
+                            [Member with value: G:255]
+                            Number value: 255
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:1]
+                            [Member with value: ScG:1]
+                            Number value: 1
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:255]
+                            [Member with value: R:255]
+                            Number value: 255
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:0]
+                            [Member with value: G:0]
+                            Number value: 0
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:127]
+                            [Member with value: B:127]
+                            Number value: 127
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:1]
+                            [Member with value: ScR:1]
+                            Number value: 1
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0]
+                            [Member with value: ScG:0]
+                            Number value: 0
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:0.212230757]
+                            [Member with value: ScB:0.212230757]
+                            Number value: 0.212230757
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:71]
+                            [Member with value: G:71]
+                            Number value: 71
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.063010022]
+                            [Member with value: ScG:0.063010022]
+                            Number value: 0.063010022
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                Key: Colors
+                [Path: /[]/Colors]
+        Object
+            Member: Port
+                [Path with value: /[]/Port:4]
+                [Member with value: Port:4]
+                Number value: 4
+                Key: Port
+                [Path: /[]/Port]
+            Member: Mode
+                [Path with value: /[]/Mode:52]
+                [Member with value: Mode:52]
+                Number value: 52
+                Key: Mode
+                [Path: /[]/Mode]
+            Member: Speed
+                [Path with value: /[]/Speed:1]
+                [Member with value: Speed:1]
+                Number value: 1
+                Key: Speed
+                [Path: /[]/Speed]
+            Member: Direction
+                [Path with value: /[]/Direction:0]
+                [Member with value: Direction:0]
+                Number value: 0
+                Key: Direction
+                [Path: /[]/Direction]
+            Member: Brightness
+                [Path with value: /[]/Brightness:0]
+                [Member with value: Brightness:0]
+                Number value: 0
+                Key: Brightness
+                [Path: /[]/Brightness]
+            Member: Colors
+                Array
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:176]
+                            [Member with value: R:176]
+                            Number value: 176
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:38]
+                            [Member with value: G:38]
+                            Number value: 38
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0.434153676]
+                            [Member with value: ScR:0.434153676]
+                            Number value: 0.434153676
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.0193823632]
+                            [Member with value: ScG:0.0193823632]
+                            Number value: 0.0193823632
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:255]
+                            [Member with value: G:255]
+                            Number value: 255
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:1]
+                            [Member with value: ScG:1]
+                            Number value: 1
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:255]
+                            [Member with value: R:255]
+                            Number value: 255
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:0]
+                            [Member with value: G:0]
+                            Number value: 0
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:127]
+                            [Member with value: B:127]
+                            Number value: 127
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:1]
+                            [Member with value: ScR:1]
+                            Number value: 1
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0]
+                            [Member with value: ScG:0]
+                            Number value: 0
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:0.212230757]
+                            [Member with value: ScB:0.212230757]
+                            Number value: 0.212230757
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:71]
+                            [Member with value: G:71]
+                            Number value: 71
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.063010022]
+                            [Member with value: ScG:0.063010022]
+                            Number value: 0.063010022
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                Key: Colors
+                [Path: /[]/Colors]
+        Object
+            Member: Port
+                [Path with value: /[]/Port:5]
+                [Member with value: Port:5]
+                Number value: 5
+                Key: Port
+                [Path: /[]/Port]
+            Member: Mode
+                [Path with value: /[]/Mode:73]
+                [Member with value: Mode:73]
+                Number value: 73
+                Key: Mode
+                [Path: /[]/Mode]
+            Member: Speed
+                [Path with value: /[]/Speed:255]
+                [Member with value: Speed:255]
+                Number value: 255
+                Key: Speed
+                [Path: /[]/Speed]
+            Member: Direction
+                [Path with value: /[]/Direction:0]
+                [Member with value: Direction:0]
+                Number value: 0
+                Key: Direction
+                [Path: /[]/Direction]
+            Member: Brightness
+                [Path with value: /[]/Brightness:0]
+                [Member with value: Brightness:0]
+                Number value: 0
+                Key: Brightness
+                [Path: /[]/Brightness]
+            Member: Colors
+                Array
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:176]
+                            [Member with value: R:176]
+                            Number value: 176
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:38]
+                            [Member with value: G:38]
+                            Number value: 38
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0.434153676]
+                            [Member with value: ScR:0.434153676]
+                            Number value: 0.434153676
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.0193823632]
+                            [Member with value: ScG:0.0193823632]
+                            Number value: 0.0193823632
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:255]
+                            [Member with value: G:255]
+                            Number value: 255
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:1]
+                            [Member with value: ScG:1]
+                            Number value: 1
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:255]
+                            [Member with value: R:255]
+                            Number value: 255
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:0]
+                            [Member with value: G:0]
+                            Number value: 0
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:127]
+                            [Member with value: B:127]
+                            Number value: 127
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:1]
+                            [Member with value: ScR:1]
+                            Number value: 1
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0]
+                            [Member with value: ScG:0]
+                            Number value: 0
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:0.212230757]
+                            [Member with value: ScB:0.212230757]
+                            Number value: 0.212230757
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:71]
+                            [Member with value: G:71]
+                            Number value: 71
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.063010022]
+                            [Member with value: ScG:0.063010022]
+                            Number value: 0.063010022
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                Key: Colors
+                [Path: /[]/Colors]
+        Object
+            Member: Port
+                [Path with value: /[]/Port:6]
+                [Member with value: Port:6]
+                Number value: 6
+                Key: Port
+                [Path: /[]/Port]
+            Member: Mode
+                [Path with value: /[]/Mode:52]
+                [Member with value: Mode:52]
+                Number value: 52
+                Key: Mode
+                [Path: /[]/Mode]
+            Member: Speed
+                [Path with value: /[]/Speed:1]
+                [Member with value: Speed:1]
+                Number value: 1
+                Key: Speed
+                [Path: /[]/Speed]
+            Member: Direction
+                [Path with value: /[]/Direction:0]
+                [Member with value: Direction:0]
+                Number value: 0
+                Key: Direction
+                [Path: /[]/Direction]
+            Member: Brightness
+                [Path with value: /[]/Brightness:0]
+                [Member with value: Brightness:0]
+                Number value: 0
+                Key: Brightness
+                [Path: /[]/Brightness]
+            Member: Colors
+                Array
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:176]
+                            [Member with value: R:176]
+                            Number value: 176
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:38]
+                            [Member with value: G:38]
+                            Number value: 38
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0.434153676]
+                            [Member with value: ScR:0.434153676]
+                            Number value: 0.434153676
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.0193823632]
+                            [Member with value: ScG:0.0193823632]
+                            Number value: 0.0193823632
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:255]
+                            [Member with value: G:255]
+                            Number value: 255
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:1]
+                            [Member with value: ScG:1]
+                            Number value: 1
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:255]
+                            [Member with value: R:255]
+                            Number value: 255
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:0]
+                            [Member with value: G:0]
+                            Number value: 0
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:127]
+                            [Member with value: B:127]
+                            Number value: 127
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:1]
+                            [Member with value: ScR:1]
+                            Number value: 1
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0]
+                            [Member with value: ScG:0]
+                            Number value: 0
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:0.212230757]
+                            [Member with value: ScB:0.212230757]
+                            Number value: 0.212230757
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:71]
+                            [Member with value: G:71]
+                            Number value: 71
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.063010022]
+                            [Member with value: ScG:0.063010022]
+                            Number value: 0.063010022
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                Key: Colors
+                [Path: /[]/Colors]
+        Object
+            Member: Port
+                [Path with value: /[]/Port:7]
+                [Member with value: Port:7]
+                Number value: 7
+                Key: Port
+                [Path: /[]/Port]
+            Member: Mode
+                [Path with value: /[]/Mode:73]
+                [Member with value: Mode:73]
+                Number value: 73
+                Key: Mode
+                [Path: /[]/Mode]
+            Member: Speed
+                [Path with value: /[]/Speed:255]
+                [Member with value: Speed:255]
+                Number value: 255
+                Key: Speed
+                [Path: /[]/Speed]
+            Member: Direction
+                [Path with value: /[]/Direction:0]
+                [Member with value: Direction:0]
+                Number value: 0
+                Key: Direction
+                [Path: /[]/Direction]
+            Member: Brightness
+                [Path with value: /[]/Brightness:0]
+                [Member with value: Brightness:0]
+                Number value: 0
+                Key: Brightness
+                [Path: /[]/Brightness]
+            Member: Colors
+                Array
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:176]
+                            [Member with value: R:176]
+                            Number value: 176
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:38]
+                            [Member with value: G:38]
+                            Number value: 38
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0.434153676]
+                            [Member with value: ScR:0.434153676]
+                            Number value: 0.434153676
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.0193823632]
+                            [Member with value: ScG:0.0193823632]
+                            Number value: 0.0193823632
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:255]
+                            [Member with value: G:255]
+                            Number value: 255
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:1]
+                            [Member with value: ScG:1]
+                            Number value: 1
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:255]
+                            [Member with value: R:255]
+                            Number value: 255
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:0]
+                            [Member with value: G:0]
+                            Number value: 0
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:127]
+                            [Member with value: B:127]
+                            Number value: 127
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:1]
+                            [Member with value: ScR:1]
+                            Number value: 1
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0]
+                            [Member with value: ScG:0]
+                            Number value: 0
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:0.212230757]
+                            [Member with value: ScB:0.212230757]
+                            Number value: 0.212230757
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                    Object
+                        Member: ColorContext
+                            [Path with value: /[]/Colors/[]/ColorContext:null]
+                            [Member with value: ColorContext:null]
+                            Null value
+                            Key: ColorContext
+                            [Path: /[]/Colors/[]/ColorContext]
+                        Member: A
+                            [Path with value: /[]/Colors/[]/A:255]
+                            [Member with value: A:255]
+                            Number value: 255
+                            Key: A
+                            [Path: /[]/Colors/[]/A]
+                        Member: R
+                            [Path with value: /[]/Colors/[]/R:0]
+                            [Member with value: R:0]
+                            Number value: 0
+                            Key: R
+                            [Path: /[]/Colors/[]/R]
+                        Member: G
+                            [Path with value: /[]/Colors/[]/G:71]
+                            [Member with value: G:71]
+                            Number value: 71
+                            Key: G
+                            [Path: /[]/Colors/[]/G]
+                        Member: B
+                            [Path with value: /[]/Colors/[]/B:255]
+                            [Member with value: B:255]
+                            Number value: 255
+                            Key: B
+                            [Path: /[]/Colors/[]/B]
+                        Member: ScA
+                            [Path with value: /[]/Colors/[]/ScA:1]
+                            [Member with value: ScA:1]
+                            Number value: 1
+                            Key: ScA
+                            [Path: /[]/Colors/[]/ScA]
+                        Member: ScR
+                            [Path with value: /[]/Colors/[]/ScR:0]
+                            [Member with value: ScR:0]
+                            Number value: 0
+                            Key: ScR
+                            [Path: /[]/Colors/[]/ScR]
+                        Member: ScG
+                            [Path with value: /[]/Colors/[]/ScG:0.063010022]
+                            [Member with value: ScG:0.063010022]
+                            Number value: 0.063010022
+                            Key: ScG
+                            [Path: /[]/Colors/[]/ScG]
+                        Member: ScB
+                            [Path with value: /[]/Colors/[]/ScB:1]
+                            [Member with value: ScB:1]
+                            Number value: 1
+                            Key: ScB
+                            [Path: /[]/Colors/[]/ScB]
+                Key: Colors
+                [Path: /[]/Colors]
+
+0000   02 00 00 00 45 00 0e 31 6f 70 40 00 40 06 bf 54   ....E..1op@.@..T
+0010   7f 00 00 01 7f 00 00 01 0b 88 2b 0d 03 f5 aa a2   ..........+.....
+0020   07 b1 e7 4c 50 18 00 e6 47 a4 00 00 5b 7b 22 50   ...LP...G...[{"P
+0030   6f 72 74 22 3a 30 2c 22 4d 6f 64 65 22 3a 35 32   ort":0,"Mode":52
+0040   2c 22 53 70 65 65 64 22 3a 31 2c 22 44 69 72 65   ,"Speed":1,"Dire
+0050   63 74 69 6f 6e 22 3a 30 2c 22 42 72 69 67 68 74   ction":0,"Bright
+0060   6e 65 73 73 22 3a 30 2c 22 43 6f 6c 6f 72 73 22   ness":0,"Colors"
+0070   3a 5b 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74   :[{"ColorContext
+0080   22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22   ":null,"A":255,"
+0090   52 22 3a 31 37 36 2c 22 47 22 3a 33 38 2c 22 42   R":176,"G":38,"B
+00a0   22 3a 32 35 35 2c 22 53 63 41 22 3a 31 2c 22 53   ":255,"ScA":1,"S
+00b0   63 52 22 3a 30 2e 34 33 34 31 35 33 36 37 36 2c   cR":0.434153676,
+00c0   22 53 63 47 22 3a 30 2e 30 31 39 33 38 32 33 36   "ScG":0.01938236
+00d0   33 32 2c 22 53 63 42 22 3a 31 7d 2c 7b 22 43 6f   32,"ScB":1},{"Co
+00e0   6c 6f 72 43 6f 6e 74 65 78 74 22 3a 6e 75 6c 6c   lorContext":null
+00f0   2c 22 41 22 3a 32 35 35 2c 22 52 22 3a 30 2c 22   ,"A":255,"R":0,"
+0100   47 22 3a 32 35 35 2c 22 42 22 3a 32 35 35 2c 22   G":255,"B":255,"
+0110   53 63 41 22 3a 31 2c 22 53 63 52 22 3a 30 2c 22   ScA":1,"ScR":0,"
+0120   53 63 47 22 3a 31 2c 22 53 63 42 22 3a 31 7d 2c   ScG":1,"ScB":1},
+0130   7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74 22 3a   {"ColorContext":
+0140   6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22 52 22   null,"A":255,"R"
+0150   3a 32 35 35 2c 22 47 22 3a 30 2c 22 42 22 3a 31   :255,"G":0,"B":1
+0160   32 37 2c 22 53 63 41 22 3a 31 2c 22 53 63 52 22   27,"ScA":1,"ScR"
+0170   3a 31 2c 22 53 63 47 22 3a 30 2c 22 53 63 42 22   :1,"ScG":0,"ScB"
+0180   3a 30 2e 32 31 32 32 33 30 37 35 37 7d 2c 7b 22   :0.212230757},{"
+0190   43 6f 6c 6f 72 43 6f 6e 74 65 78 74 22 3a 6e 75   ColorContext":nu
+01a0   6c 6c 2c 22 41 22 3a 32 35 35 2c 22 52 22 3a 30   ll,"A":255,"R":0
+01b0   2c 22 47 22 3a 37 31 2c 22 42 22 3a 32 35 35 2c   ,"G":71,"B":255,
+01c0   22 53 63 41 22 3a 31 2c 22 53 63 52 22 3a 30 2c   "ScA":1,"ScR":0,
+01d0   22 53 63 47 22 3a 30 2e 30 36 33 30 31 30 30 32   "ScG":0.06301002
+01e0   32 2c 22 53 63 42 22 3a 31 7d 5d 7d 2c 7b 22 50   2,"ScB":1}]},{"P
+01f0   6f 72 74 22 3a 31 2c 22 4d 6f 64 65 22 3a 37 33   ort":1,"Mode":73
+0200   2c 22 53 70 65 65 64 22 3a 32 35 35 2c 22 44 69   ,"Speed":255,"Di
+0210   72 65 63 74 69 6f 6e 22 3a 30 2c 22 42 72 69 67   rection":0,"Brig
+0220   68 74 6e 65 73 73 22 3a 30 2c 22 43 6f 6c 6f 72   htness":0,"Color
+0230   73 22 3a 5b 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65   s":[{"ColorConte
+0240   78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35   xt":null,"A":255
+0250   2c 22 52 22 3a 31 37 36 2c 22 47 22 3a 33 38 2c   ,"R":176,"G":38,
+0260   22 42 22 3a 32 35 35 2c 22 53 63 41 22 3a 31 2c   "B":255,"ScA":1,
+0270   22 53 63 52 22 3a 30 2e 34 33 34 31 35 33 36 37   "ScR":0.43415367
+0280   36 2c 22 53 63 47 22 3a 30 2e 30 31 39 33 38 32   6,"ScG":0.019382
+0290   33 36 33 32 2c 22 53 63 42 22 3a 31 7d 2c 7b 22   3632,"ScB":1},{"
+02a0   43 6f 6c 6f 72 43 6f 6e 74 65 78 74 22 3a 6e 75   ColorContext":nu
+02b0   6c 6c 2c 22 41 22 3a 32 35 35 2c 22 52 22 3a 30   ll,"A":255,"R":0
+02c0   2c 22 47 22 3a 32 35 35 2c 22 42 22 3a 32 35 35   ,"G":255,"B":255
+02d0   2c 22 53 63 41 22 3a 31 2c 22 53 63 52 22 3a 30   ,"ScA":1,"ScR":0
+02e0   2c 22 53 63 47 22 3a 31 2c 22 53 63 42 22 3a 31   ,"ScG":1,"ScB":1
+02f0   7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74   },{"ColorContext
+0300   22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22   ":null,"A":255,"
+0310   52 22 3a 32 35 35 2c 22 47 22 3a 30 2c 22 42 22   R":255,"G":0,"B"
+0320   3a 31 32 37 2c 22 53 63 41 22 3a 31 2c 22 53 63   :127,"ScA":1,"Sc
+0330   52 22 3a 31 2c 22 53 63 47 22 3a 30 2c 22 53 63   R":1,"ScG":0,"Sc
+0340   42 22 3a 30 2e 32 31 32 32 33 30 37 35 37 7d 2c   B":0.212230757},
+0350   7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74 22 3a   {"ColorContext":
+0360   6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22 52 22   null,"A":255,"R"
+0370   3a 30 2c 22 47 22 3a 37 31 2c 22 42 22 3a 32 35   :0,"G":71,"B":25
+0380   35 2c 22 53 63 41 22 3a 31 2c 22 53 63 52 22 3a   5,"ScA":1,"ScR":
+0390   30 2c 22 53 63 47 22 3a 30 2e 30 36 33 30 31 30   0,"ScG":0.063010
+03a0   30 32 32 2c 22 53 63 42 22 3a 31 7d 5d 7d 2c 7b   022,"ScB":1}]},{
+03b0   22 50 6f 72 74 22 3a 32 2c 22 4d 6f 64 65 22 3a   "Port":2,"Mode":
+03c0   35 32 2c 22 53 70 65 65 64 22 3a 31 2c 22 44 69   52,"Speed":1,"Di
+03d0   72 65 63 74 69 6f 6e 22 3a 30 2c 22 42 72 69 67   rection":0,"Brig
+03e0   68 74 6e 65 73 73 22 3a 30 2c 22 43 6f 6c 6f 72   htness":0,"Color
+03f0   73 22 3a 5b 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65   s":[{"ColorConte
+0400   78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35   xt":null,"A":255
+0410   2c 22 52 22 3a 31 37 36 2c 22 47 22 3a 33 38 2c   ,"R":176,"G":38,
+0420   22 42 22 3a 32 35 35 2c 22 53 63 41 22 3a 31 2c   "B":255,"ScA":1,
+0430   22 53 63 52 22 3a 30 2e 34 33 34 31 35 33 36 37   "ScR":0.43415367
+0440   36 2c 22 53 63 47 22 3a 30 2e 30 31 39 33 38 32   6,"ScG":0.019382
+0450   33 36 33 32 2c 22 53 63 42 22 3a 31 7d 2c 7b 22   3632,"ScB":1},{"
+0460   43 6f 6c 6f 72 43 6f 6e 74 65 78 74 22 3a 6e 75   ColorContext":nu
+0470   6c 6c 2c 22 41 22 3a 32 35 35 2c 22 52 22 3a 30   ll,"A":255,"R":0
+0480   2c 22 47 22 3a 32 35 35 2c 22 42 22 3a 32 35 35   ,"G":255,"B":255
+0490   2c 22 53 63 41 22 3a 31 2c 22 53 63 52 22 3a 30   ,"ScA":1,"ScR":0
+04a0   2c 22 53 63 47 22 3a 31 2c 22 53 63 42 22 3a 31   ,"ScG":1,"ScB":1
+04b0   7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74   },{"ColorContext
+04c0   22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22   ":null,"A":255,"
+04d0   52 22 3a 32 35 35 2c 22 47 22 3a 30 2c 22 42 22   R":255,"G":0,"B"
+04e0   3a 31 32 37 2c 22 53 63 41 22 3a 31 2c 22 53 63   :127,"ScA":1,"Sc
+04f0   52 22 3a 31 2c 22 53 63 47 22 3a 30 2c 22 53 63   R":1,"ScG":0,"Sc
+0500   42 22 3a 30 2e 32 31 32 32 33 30 37 35 37 7d 2c   B":0.212230757},
+0510   7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74 22 3a   {"ColorContext":
+0520   6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22 52 22   null,"A":255,"R"
+0530   3a 30 2c 22 47 22 3a 37 31 2c 22 42 22 3a 32 35   :0,"G":71,"B":25
+0540   35 2c 22 53 63 41 22 3a 31 2c 22 53 63 52 22 3a   5,"ScA":1,"ScR":
+0550   30 2c 22 53 63 47 22 3a 30 2e 30 36 33 30 31 30   0,"ScG":0.063010
+0560   30 32 32 2c 22 53 63 42 22 3a 31 7d 5d 7d 2c 7b   022,"ScB":1}]},{
+0570   22 50 6f 72 74 22 3a 33 2c 22 4d 6f 64 65 22 3a   "Port":3,"Mode":
+0580   37 33 2c 22 53 70 65 65 64 22 3a 32 35 35 2c 22   73,"Speed":255,"
+0590   44 69 72 65 63 74 69 6f 6e 22 3a 30 2c 22 42 72   Direction":0,"Br
+05a0   69 67 68 74 6e 65 73 73 22 3a 30 2c 22 43 6f 6c   ightness":0,"Col
+05b0   6f 72 73 22 3a 5b 7b 22 43 6f 6c 6f 72 43 6f 6e   ors":[{"ColorCon
+05c0   74 65 78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32   text":null,"A":2
+05d0   35 35 2c 22 52 22 3a 31 37 36 2c 22 47 22 3a 33   55,"R":176,"G":3
+05e0   38 2c 22 42 22 3a 32 35 35 2c 22 53 63 41 22 3a   8,"B":255,"ScA":
+05f0   31 2c 22 53 63 52 22 3a 30 2e 34 33 34 31 35 33   1,"ScR":0.434153
+0600   36 37 36 2c 22 53 63 47 22 3a 30 2e 30 31 39 33   676,"ScG":0.0193
+0610   38 32 33 36 33 32 2c 22 53 63 42 22 3a 31 7d 2c   823632,"ScB":1},
+0620   7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74 22 3a   {"ColorContext":
+0630   6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22 52 22   null,"A":255,"R"
+0640   3a 30 2c 22 47 22 3a 32 35 35 2c 22 42 22 3a 32   :0,"G":255,"B":2
+0650   35 35 2c 22 53 63 41 22 3a 31 2c 22 53 63 52 22   55,"ScA":1,"ScR"
+0660   3a 30 2c 22 53 63 47 22 3a 31 2c 22 53 63 42 22   :0,"ScG":1,"ScB"
+0670   3a 31 7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65   :1},{"ColorConte
+0680   78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35   xt":null,"A":255
+0690   2c 22 52 22 3a 32 35 35 2c 22 47 22 3a 30 2c 22   ,"R":255,"G":0,"
+06a0   42 22 3a 31 32 37 2c 22 53 63 41 22 3a 31 2c 22   B":127,"ScA":1,"
+06b0   53 63 52 22 3a 31 2c 22 53 63 47 22 3a 30 2c 22   ScR":1,"ScG":0,"
+06c0   53 63 42 22 3a 30 2e 32 31 32 32 33 30 37 35 37   ScB":0.212230757
+06d0   7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74   },{"ColorContext
+06e0   22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22   ":null,"A":255,"
+06f0   52 22 3a 30 2c 22 47 22 3a 37 31 2c 22 42 22 3a   R":0,"G":71,"B":
+0700   32 35 35 2c 22 53 63 41 22 3a 31 2c 22 53 63 52   255,"ScA":1,"ScR
+0710   22 3a 30 2c 22 53 63 47 22 3a 30 2e 30 36 33 30   ":0,"ScG":0.0630
+0720   31 30 30 32 32 2c 22 53 63 42 22 3a 31 7d 5d 7d   10022,"ScB":1}]}
+0730   2c 7b 22 50 6f 72 74 22 3a 34 2c 22 4d 6f 64 65   ,{"Port":4,"Mode
+0740   22 3a 35 32 2c 22 53 70 65 65 64 22 3a 31 2c 22   ":52,"Speed":1,"
+0750   44 69 72 65 63 74 69 6f 6e 22 3a 30 2c 22 42 72   Direction":0,"Br
+0760   69 67 68 74 6e 65 73 73 22 3a 30 2c 22 43 6f 6c   ightness":0,"Col
+0770   6f 72 73 22 3a 5b 7b 22 43 6f 6c 6f 72 43 6f 6e   ors":[{"ColorCon
+0780   74 65 78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32   text":null,"A":2
+0790   35 35 2c 22 52 22 3a 31 37 36 2c 22 47 22 3a 33   55,"R":176,"G":3
+07a0   38 2c 22 42 22 3a 32 35 35 2c 22 53 63 41 22 3a   8,"B":255,"ScA":
+07b0   31 2c 22 53 63 52 22 3a 30 2e 34 33 34 31 35 33   1,"ScR":0.434153
+07c0   36 37 36 2c 22 53 63 47 22 3a 30 2e 30 31 39 33   676,"ScG":0.0193
+07d0   38 32 33 36 33 32 2c 22 53 63 42 22 3a 31 7d 2c   823632,"ScB":1},
+07e0   7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74 22 3a   {"ColorContext":
+07f0   6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22 52 22   null,"A":255,"R"
+0800   3a 30 2c 22 47 22 3a 32 35 35 2c 22 42 22 3a 32   :0,"G":255,"B":2
+0810   35 35 2c 22 53 63 41 22 3a 31 2c 22 53 63 52 22   55,"ScA":1,"ScR"
+0820   3a 30 2c 22 53 63 47 22 3a 31 2c 22 53 63 42 22   :0,"ScG":1,"ScB"
+0830   3a 31 7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65   :1},{"ColorConte
+0840   78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35   xt":null,"A":255
+0850   2c 22 52 22 3a 32 35 35 2c 22 47 22 3a 30 2c 22   ,"R":255,"G":0,"
+0860   42 22 3a 31 32 37 2c 22 53 63 41 22 3a 31 2c 22   B":127,"ScA":1,"
+0870   53 63 52 22 3a 31 2c 22 53 63 47 22 3a 30 2c 22   ScR":1,"ScG":0,"
+0880   53 63 42 22 3a 30 2e 32 31 32 32 33 30 37 35 37   ScB":0.212230757
+0890   7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74   },{"ColorContext
+08a0   22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22   ":null,"A":255,"
+08b0   52 22 3a 30 2c 22 47 22 3a 37 31 2c 22 42 22 3a   R":0,"G":71,"B":
+08c0   32 35 35 2c 22 53 63 41 22 3a 31 2c 22 53 63 52   255,"ScA":1,"ScR
+08d0   22 3a 30 2c 22 53 63 47 22 3a 30 2e 30 36 33 30   ":0,"ScG":0.0630
+08e0   31 30 30 32 32 2c 22 53 63 42 22 3a 31 7d 5d 7d   10022,"ScB":1}]}
+08f0   2c 7b 22 50 6f 72 74 22 3a 35 2c 22 4d 6f 64 65   ,{"Port":5,"Mode
+0900   22 3a 37 33 2c 22 53 70 65 65 64 22 3a 32 35 35   ":73,"Speed":255
+0910   2c 22 44 69 72 65 63 74 69 6f 6e 22 3a 30 2c 22   ,"Direction":0,"
+0920   42 72 69 67 68 74 6e 65 73 73 22 3a 30 2c 22 43   Brightness":0,"C
+0930   6f 6c 6f 72 73 22 3a 5b 7b 22 43 6f 6c 6f 72 43   olors":[{"ColorC
+0940   6f 6e 74 65 78 74 22 3a 6e 75 6c 6c 2c 22 41 22   ontext":null,"A"
+0950   3a 32 35 35 2c 22 52 22 3a 31 37 36 2c 22 47 22   :255,"R":176,"G"
+0960   3a 33 38 2c 22 42 22 3a 32 35 35 2c 22 53 63 41   :38,"B":255,"ScA
+0970   22 3a 31 2c 22 53 63 52 22 3a 30 2e 34 33 34 31   ":1,"ScR":0.4341
+0980   35 33 36 37 36 2c 22 53 63 47 22 3a 30 2e 30 31   53676,"ScG":0.01
+0990   39 33 38 32 33 36 33 32 2c 22 53 63 42 22 3a 31   93823632,"ScB":1
+09a0   7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74   },{"ColorContext
+09b0   22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22   ":null,"A":255,"
+09c0   52 22 3a 30 2c 22 47 22 3a 32 35 35 2c 22 42 22   R":0,"G":255,"B"
+09d0   3a 32 35 35 2c 22 53 63 41 22 3a 31 2c 22 53 63   :255,"ScA":1,"Sc
+09e0   52 22 3a 30 2c 22 53 63 47 22 3a 31 2c 22 53 63   R":0,"ScG":1,"Sc
+09f0   42 22 3a 31 7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e   B":1},{"ColorCon
+0a00   74 65 78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32   text":null,"A":2
+0a10   35 35 2c 22 52 22 3a 32 35 35 2c 22 47 22 3a 30   55,"R":255,"G":0
+0a20   2c 22 42 22 3a 31 32 37 2c 22 53 63 41 22 3a 31   ,"B":127,"ScA":1
+0a30   2c 22 53 63 52 22 3a 31 2c 22 53 63 47 22 3a 30   ,"ScR":1,"ScG":0
+0a40   2c 22 53 63 42 22 3a 30 2e 32 31 32 32 33 30 37   ,"ScB":0.2122307
+0a50   35 37 7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65   57},{"ColorConte
+0a60   78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35   xt":null,"A":255
+0a70   2c 22 52 22 3a 30 2c 22 47 22 3a 37 31 2c 22 42   ,"R":0,"G":71,"B
+0a80   22 3a 32 35 35 2c 22 53 63 41 22 3a 31 2c 22 53   ":255,"ScA":1,"S
+0a90   63 52 22 3a 30 2c 22 53 63 47 22 3a 30 2e 30 36   cR":0,"ScG":0.06
+0aa0   33 30 31 30 30 32 32 2c 22 53 63 42 22 3a 31 7d   3010022,"ScB":1}
+0ab0   5d 7d 2c 7b 22 50 6f 72 74 22 3a 36 2c 22 4d 6f   ]},{"Port":6,"Mo
+0ac0   64 65 22 3a 35 32 2c 22 53 70 65 65 64 22 3a 31   de":52,"Speed":1
+0ad0   2c 22 44 69 72 65 63 74 69 6f 6e 22 3a 30 2c 22   ,"Direction":0,"
+0ae0   42 72 69 67 68 74 6e 65 73 73 22 3a 30 2c 22 43   Brightness":0,"C
+0af0   6f 6c 6f 72 73 22 3a 5b 7b 22 43 6f 6c 6f 72 43   olors":[{"ColorC
+0b00   6f 6e 74 65 78 74 22 3a 6e 75 6c 6c 2c 22 41 22   ontext":null,"A"
+0b10   3a 32 35 35 2c 22 52 22 3a 31 37 36 2c 22 47 22   :255,"R":176,"G"
+0b20   3a 33 38 2c 22 42 22 3a 32 35 35 2c 22 53 63 41   :38,"B":255,"ScA
+0b30   22 3a 31 2c 22 53 63 52 22 3a 30 2e 34 33 34 31   ":1,"ScR":0.4341
+0b40   35 33 36 37 36 2c 22 53 63 47 22 3a 30 2e 30 31   53676,"ScG":0.01
+0b50   39 33 38 32 33 36 33 32 2c 22 53 63 42 22 3a 31   93823632,"ScB":1
+0b60   7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65 78 74   },{"ColorContext
+0b70   22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35 2c 22   ":null,"A":255,"
+0b80   52 22 3a 30 2c 22 47 22 3a 32 35 35 2c 22 42 22   R":0,"G":255,"B"
+0b90   3a 32 35 35 2c 22 53 63 41 22 3a 31 2c 22 53 63   :255,"ScA":1,"Sc
+0ba0   52 22 3a 30 2c 22 53 63 47 22 3a 31 2c 22 53 63   R":0,"ScG":1,"Sc
+0bb0   42 22 3a 31 7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e   B":1},{"ColorCon
+0bc0   74 65 78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32   text":null,"A":2
+0bd0   35 35 2c 22 52 22 3a 32 35 35 2c 22 47 22 3a 30   55,"R":255,"G":0
+0be0   2c 22 42 22 3a 31 32 37 2c 22 53 63 41 22 3a 31   ,"B":127,"ScA":1
+0bf0   2c 22 53 63 52 22 3a 31 2c 22 53 63 47 22 3a 30   ,"ScR":1,"ScG":0
+0c00   2c 22 53 63 42 22 3a 30 2e 32 31 32 32 33 30 37   ,"ScB":0.2122307
+0c10   35 37 7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65   57},{"ColorConte
+0c20   78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35   xt":null,"A":255
+0c30   2c 22 52 22 3a 30 2c 22 47 22 3a 37 31 2c 22 42   ,"R":0,"G":71,"B
+0c40   22 3a 32 35 35 2c 22 53 63 41 22 3a 31 2c 22 53   ":255,"ScA":1,"S
+0c50   63 52 22 3a 30 2c 22 53 63 47 22 3a 30 2e 30 36   cR":0,"ScG":0.06
+0c60   33 30 31 30 30 32 32 2c 22 53 63 42 22 3a 31 7d   3010022,"ScB":1}
+0c70   5d 7d 2c 7b 22 50 6f 72 74 22 3a 37 2c 22 4d 6f   ]},{"Port":7,"Mo
+0c80   64 65 22 3a 37 33 2c 22 53 70 65 65 64 22 3a 32   de":73,"Speed":2
+0c90   35 35 2c 22 44 69 72 65 63 74 69 6f 6e 22 3a 30   55,"Direction":0
+0ca0   2c 22 42 72 69 67 68 74 6e 65 73 73 22 3a 30 2c   ,"Brightness":0,
+0cb0   22 43 6f 6c 6f 72 73 22 3a 5b 7b 22 43 6f 6c 6f   "Colors":[{"Colo
+0cc0   72 43 6f 6e 74 65 78 74 22 3a 6e 75 6c 6c 2c 22   rContext":null,"
+0cd0   41 22 3a 32 35 35 2c 22 52 22 3a 31 37 36 2c 22   A":255,"R":176,"
+0ce0   47 22 3a 33 38 2c 22 42 22 3a 32 35 35 2c 22 53   G":38,"B":255,"S
+0cf0   63 41 22 3a 31 2c 22 53 63 52 22 3a 30 2e 34 33   cA":1,"ScR":0.43
+0d00   34 31 35 33 36 37 36 2c 22 53 63 47 22 3a 30 2e   4153676,"ScG":0.
+0d10   30 31 39 33 38 32 33 36 33 32 2c 22 53 63 42 22   0193823632,"ScB"
+0d20   3a 31 7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e 74 65   :1},{"ColorConte
+0d30   78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32 35 35   xt":null,"A":255
+0d40   2c 22 52 22 3a 30 2c 22 47 22 3a 32 35 35 2c 22   ,"R":0,"G":255,"
+0d50   42 22 3a 32 35 35 2c 22 53 63 41 22 3a 31 2c 22   B":255,"ScA":1,"
+0d60   53 63 52 22 3a 30 2c 22 53 63 47 22 3a 31 2c 22   ScR":0,"ScG":1,"
+0d70   53 63 42 22 3a 31 7d 2c 7b 22 43 6f 6c 6f 72 43   ScB":1},{"ColorC
+0d80   6f 6e 74 65 78 74 22 3a 6e 75 6c 6c 2c 22 41 22   ontext":null,"A"
+0d90   3a 32 35 35 2c 22 52 22 3a 32 35 35 2c 22 47 22   :255,"R":255,"G"
+0da0   3a 30 2c 22 42 22 3a 31 32 37 2c 22 53 63 41 22   :0,"B":127,"ScA"
+0db0   3a 31 2c 22 53 63 52 22 3a 31 2c 22 53 63 47 22   :1,"ScR":1,"ScG"
+0dc0   3a 30 2c 22 53 63 42 22 3a 30 2e 32 31 32 32 33   :0,"ScB":0.21223
+0dd0   30 37 35 37 7d 2c 7b 22 43 6f 6c 6f 72 43 6f 6e   0757},{"ColorCon
+0de0   74 65 78 74 22 3a 6e 75 6c 6c 2c 22 41 22 3a 32   text":null,"A":2
+0df0   35 35 2c 22 52 22 3a 30 2c 22 47 22 3a 37 31 2c   55,"R":0,"G":71,
+0e00   22 42 22 3a 32 35 35 2c 22 53 63 41 22 3a 31 2c   "B":255,"ScA":1,
+0e10   22 53 63 52 22 3a 30 2c 22 53 63 47 22 3a 30 2e   "ScR":0,"ScG":0.
+0e20   30 36 33 30 31 30 30 32 32 2c 22 53 63 42 22 3a   063010022,"ScB":
+0e30   31 7d 5d 7d 5d                                    1}]}]

@@ -9,7 +9,7 @@ namespace LConnect.AutoProfiler.Tests;
 
 /// <summary>
 /// Les attendus proviennent des captures Wireshark du logiciel officiel,
-/// dans <c>E:\DEV_HUB\01_PROJETS\L-CONNECT\_HTTP_REQUEST\http_*.txt</c>.
+/// versionnées dans <c>docs/captures/http_*.txt</c>.
 /// Toute divergence ici signifie que l'agent ne parle plus le même protocole que L-Connect 3.
 /// </summary>
 public class LocalLConnectClientTests

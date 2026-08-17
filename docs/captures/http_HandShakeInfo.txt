@@ -1,0 +1,129 @@
+Frame 319: Packet, 314 bytes on wire (2512 bits), 314 bytes captured (2512 bits) on interface \Device\NPF_Loopback, id 0
+    Section number: 1
+    Interface id: 0 (\Device\NPF_Loopback)
+        Interface name: \Device\NPF_Loopback
+        Interface description: Adapter for loopback traffic capture
+    Encapsulation type: NULL/Loopback (15)
+    Arrival Time: May 16, 2026 20:34:38.786814600 Paris, Madrid (heure d’été)
+    UTC Arrival Time: May 16, 2026 18:34:38.786814600 UTC
+    Epoch Arrival Time: 1778956478.786814600
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: -900 nanoseconds]
+    [Time delta from previous displayed frame: 29.200 microseconds]
+    [Time since reference or first frame: 1.359800100 seconds]
+    Frame Number: 319
+    Frame Length: 314 bytes (2512 bits)
+    Capture Length: 314 bytes (2512 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: null:ip:tcp:http]
+    Character encoding: ASCII (0)
+    [Coloring Rule Name: HTTP]
+    [Coloring Rule String: http || tcp.port == 80 || http2]
+Null/Loopback
+    Family: IP (2)
+Internet Protocol Version 4, Src: 127.0.0.1, Dst: 127.0.0.1
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 310
+    Identification: 0xa74a (42826)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x9475 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 127.0.0.1
+    Destination Address: 127.0.0.1
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 10750, Dst Port: 11021, Seq: 277, Ack: 169, Len: 270
+    Source Port: 10750
+    Destination Port: 11021
+    [Stream index: 6]
+    [Stream Packet Number: 5]
+    [Conversation completeness: Incomplete (12)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..0. = SYN-ACK: Absent
+        .... ...0 = SYN: Absent
+        [Completeness Flags: ··DA··]
+    [TCP Segment Len: 270]
+    Sequence Number: 277    (relative sequence number)
+    Sequence Number (raw): 610837028
+    [Next Sequence Number: 547    (relative sequence number)]
+    Acknowledgment Number: 169    (relative ack number)
+    Acknowledgment number (raw): 3180965744
+    0101 .... = Header Length: 20 bytes (5)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 191
+    [Calculated window size: 191]
+    [Window size scaling factor: -1 (unknown)]
+    Checksum: 0x9309 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    [Timestamps]
+        [Time since first frame in this TCP stream: 1.007011900 seconds]
+        [Time since previous frame in this TCP stream: 1.006811800 seconds]
+    [SEQ/ACK analysis]
+        [Bytes in flight: 270]
+        [Bytes sent since last PSH flag: 270]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (270 bytes)
+Hypertext Transfer Protocol
+    POST /?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JmJiMGIzODgmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=HandshakeInfo HTTP/1.1\r\n
+        Request Method: POST
+        Request URI: /?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JmJiMGIzODgmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=HandshakeInfo
+            Request URI Path: /
+            Request URI Query: action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JmJiMGIzODgmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=HandshakeInfo
+                Request URI Query Parameter: action=Device
+                Request URI Query Parameter: devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JmJiMGIzODgmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9
+                Request URI Query Parameter: type=HandshakeInfo
+        Request Version: HTTP/1.1
+    Content-Type: application/json;charset=UTF-8\r\n
+    Host: 127.0.0.1:11021\r\n
+    Content-Length: 0\r\n
+        [Content length: 0]
+    \r\n
+    [Response in frame: 328]
+    [Full request URI: http://127.0.0.1:11021/?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JmJiMGIzODgmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=HandshakeInfo]
+
+0000   02 00 00 00 45 00 01 36 a7 4a 40 00 40 06 94 75   ....E..6.J@.@..u
+0010   7f 00 00 01 7f 00 00 01 29 fe 2b 0d 24 68 a2 24   ........).+.$h.$
+0020   bd 99 af 70 50 18 00 bf 93 09 00 00 50 4f 53 54   ...pP.......POST
+0030   20 2f 3f 61 63 74 69 6f 6e 3d 44 65 76 69 63 65    /?action=Device
+0040   26 64 65 76 69 63 65 50 61 74 68 3d 58 46 77 25   &devicePath=XFw%
+0050   32 66 58 47 68 70 5a 43 4e 32 61 57 52 66 4d 44   2fXGhpZCN2aWRfMD
+0060   51 78 4e 69 5a 77 61 57 52 66 4e 7a 4d 35 4e 53   QxNiZwaWRfNzM5NS
+0070   5a 74 61 56 38 77 4d 53 4d 34 4a 6d 4a 69 4d 47   ZtaV8wMSM4JmJiMG
+0080   49 7a 4f 44 67 6d 4d 43 59 77 4d 44 41 77 49 33   IzODgmMCYwMDAwI3
+0090   73 30 5a 44 46 6c 4e 54 56 69 4d 69 31 6d 4d 54   s0ZDFlNTViMi1mMT
+00a0   5a 6d 4c 54 45 78 59 32 59 74 4f 44 68 6a 59 69   ZmLTExY2YtODhjYi
+00b0   30 77 4d 44 45 78 4d 54 45 77 4d 44 41 77 4d 7a   0wMDExMTEwMDAwMz
+00c0   42 39 26 74 79 70 65 3d 48 61 6e 64 73 68 61 6b   B9&type=Handshak
+00d0   65 49 6e 66 6f 20 48 54 54 50 2f 31 2e 31 0d 0a   eInfo HTTP/1.1..
+00e0   43 6f 6e 74 65 6e 74 2d 54 79 70 65 3a 20 61 70   Content-Type: ap
+00f0   70 6c 69 63 61 74 69 6f 6e 2f 6a 73 6f 6e 3b 63   plication/json;c
+0100   68 61 72 73 65 74 3d 55 54 46 2d 38 0d 0a 48 6f   harset=UTF-8..Ho
+0110   73 74 3a 20 31 32 37 2e 30 2e 30 2e 31 3a 31 31   st: 127.0.0.1:11
+0120   30 32 31 0d 0a 43 6f 6e 74 65 6e 74 2d 4c 65 6e   021..Content-Len
+0130   67 74 68 3a 20 30 0d 0a 0d 0a                     gth: 0....

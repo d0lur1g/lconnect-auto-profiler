@@ -1,0 +1,120 @@
+Frame 4718: Packet, 181 bytes on wire (1448 bits), 181 bytes captured (1448 bits) on interface \Device\NPF_Loopback, id 0
+    Section number: 1
+    Interface id: 0 (\Device\NPF_Loopback)
+        Interface name: \Device\NPF_Loopback
+        Interface description: Adapter for loopback traffic capture
+    Encapsulation type: NULL/Loopback (15)
+    Arrival Time: May 16, 2026 20:59:38.247879800 Paris, Madrid (heure d’été)
+    UTC Arrival Time: May 16, 2026 18:59:38.247879800 UTC
+    Epoch Arrival Time: 1778957978.247879800
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 55.900 microseconds]
+    [Time delta from previous displayed frame: 122.440000 milliseconds]
+    [Time since reference or first frame: 46.524684800 seconds]
+    Frame Number: 4718
+    Frame Length: 181 bytes (1448 bits)
+    Capture Length: 181 bytes (1448 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: null:ip:tcp:http]
+    Character encoding: ASCII (0)
+    [Coloring Rule Name: HTTP]
+    [Coloring Rule String: http || tcp.port == 80 || http2]
+Null/Loopback
+    Family: IP (2)
+Internet Protocol Version 4, Src: 127.0.0.1, Dst: 127.0.0.1
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 177
+    Identification: 0x0264 (612)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x39e1 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 127.0.0.1
+    Destination Address: 127.0.0.1
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 8264, Dst Port: 11021, Seq: 1, Ack: 1, Len: 137
+    Source Port: 8264
+    Destination Port: 11021
+    [Stream index: 651]
+    [Stream Packet Number: 4]
+    [Conversation completeness: Complete, WITH_DATA (47)]
+        ..1. .... = RST: Present
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: R·DASS]
+    [TCP Segment Len: 137]
+    Sequence Number: 1    (relative sequence number)
+    Sequence Number (raw): 3265857557
+    [Next Sequence Number: 138    (relative sequence number)]
+    Acknowledgment Number: 1    (relative ack number)
+    Acknowledgment number (raw): 993832953
+    0101 .... = Header Length: 20 bytes (5)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 255
+    [Calculated window size: 65280]
+    [Window size scaling factor: 256]
+    Checksum: 0x2ada [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    [Timestamps]
+        [Time since first frame in this TCP stream: 247.800 microseconds]
+        [Time since previous frame in this TCP stream: 93.500 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 154.300 microseconds]
+        [Bytes in flight: 137]
+        [Bytes sent since last PSH flag: 137]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (137 bytes)
+Hypertext Transfer Protocol
+    POST /?action=GetMotherboardARGBSync HTTP/1.1\r\n
+        Request Method: POST
+        Request URI: /?action=GetMotherboardARGBSync
+            Request URI Path: /
+            Request URI Query: action=GetMotherboardARGBSync
+                Request URI Query Parameter: action=GetMotherboardARGBSync
+        Request Version: HTTP/1.1
+    Content-Type: application/json;charset=UTF-8\r\n
+    Host: 127.0.0.1:11021\r\n
+    Content-Length: 0\r\n
+        [Content length: 0]
+    \r\n
+    [Response in frame: 4724]
+    [Full request URI: http://127.0.0.1:11021/?action=GetMotherboardARGBSync]
+
+0000   02 00 00 00 45 00 00 b1 02 64 40 00 40 06 39 e1   ....E....d@.@.9.
+0010   7f 00 00 01 7f 00 00 01 20 48 2b 0d c2 a9 08 15   ........ H+.....
+0020   3b 3c af f9 50 18 00 ff 2a da 00 00 50 4f 53 54   ;<..P...*...POST
+0030   20 2f 3f 61 63 74 69 6f 6e 3d 47 65 74 4d 6f 74    /?action=GetMot
+0040   68 65 72 62 6f 61 72 64 41 52 47 42 53 79 6e 63   herboardARGBSync
+0050   20 48 54 54 50 2f 31 2e 31 0d 0a 43 6f 6e 74 65    HTTP/1.1..Conte
+0060   6e 74 2d 54 79 70 65 3a 20 61 70 70 6c 69 63 61   nt-Type: applica
+0070   74 69 6f 6e 2f 6a 73 6f 6e 3b 63 68 61 72 73 65   tion/json;charse
+0080   74 3d 55 54 46 2d 38 0d 0a 48 6f 73 74 3a 20 31   t=UTF-8..Host: 1
+0090   32 37 2e 30 2e 30 2e 31 3a 31 31 30 32 31 0d 0a   27.0.0.1:11021..
+00a0   43 6f 6e 74 65 6e 74 2d 4c 65 6e 67 74 68 3a 20   Content-Length: 
+00b0   30 0d 0a 0d 0a                                    0....

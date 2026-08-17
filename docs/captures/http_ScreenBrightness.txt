@@ -1,0 +1,124 @@
+Frame 5767: Packet, 46 bytes on wire (368 bits), 46 bytes captured (368 bits) on interface \Device\NPF_Loopback, id 0
+    Section number: 1
+    Interface id: 0 (\Device\NPF_Loopback)
+        Interface name: \Device\NPF_Loopback
+        Interface description: Adapter for loopback traffic capture
+    Encapsulation type: NULL/Loopback (15)
+    Arrival Time: May 19, 2026 17:03:04.229134600 Paris, Madrid (heure d’été)
+    UTC Arrival Time: May 19, 2026 15:03:04.229134600 UTC
+    Epoch Arrival Time: 1779202984.229134600
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 30.300 microseconds]
+    [Time delta from previous displayed frame: 46.500 microseconds]
+    [Time since reference or first frame: 26.396720100 seconds]
+    Frame Number: 5767
+    Frame Length: 46 bytes (368 bits)
+    Capture Length: 46 bytes (368 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: null:ip:tcp:http:json:data-text-lines]
+    Character encoding: ASCII (0)
+    [Coloring Rule Name: HTTP]
+    [Coloring Rule String: http || tcp.port == 80 || http2]
+Null/Loopback
+    Family: IP (2)
+Internet Protocol Version 4, Src: 127.0.0.1, Dst: 127.0.0.1
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 42
+    Identification: 0xda8b (55947)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x6240 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 127.0.0.1
+    Destination Address: 127.0.0.1
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 3230, Dst Port: 11021, Seq: 213379, Ack: 113972, Len: 2
+    Source Port: 3230
+    Destination Port: 11021
+    [Stream index: 1]
+    [Stream Packet Number: 4837]
+    [Conversation completeness: Incomplete (12)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..0. = SYN-ACK: Absent
+        .... ...0 = SYN: Absent
+        [Completeness Flags: ··DA··]
+    [TCP Segment Len: 2]
+    Sequence Number: 213379    (relative sequence number)
+    Sequence Number (raw): 2753496480
+    [Next Sequence Number: 213381    (relative sequence number)]
+    Acknowledgment Number: 113972    (relative ack number)
+    Acknowledgment number (raw): 326141349
+    0101 .... = Header Length: 20 bytes (5)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 191
+    [Calculated window size: 191]
+    [Window size scaling factor: -1 (unknown)]
+    Checksum: 0xff53 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    [Timestamps]
+        [Time since first frame in this TCP stream: 26.365379300 seconds]
+        [Time since previous frame in this TCP stream: 30.300 microseconds]
+    [SEQ/ACK analysis]
+        [Bytes in flight: 2]
+        [Bytes sent since last PSH flag: 2]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (2 bytes)
+    TCP segment data (2 bytes)
+[2 Reassembled TCP Segments (297 bytes): #5763(295), #5767(2)]
+    [Frame: 5763, payload: 0-294 (295 bytes)]
+    [Frame: 5767, payload: 295-296 (2 bytes)]
+    [Segment count: 2]
+    [Reassembled TCP length: 297]
+    [Reassembled TCP Data […]: 504f5354202f3f616374696f6e3d44657669636526646576696365506174683d584677253266584768705a434e32615752664d4451784e695a77615752664e7a4d354e535a74615638774d534d344a6a4a695a575a6b4d6a456d4d4359774d444177493373305a44466]
+Hypertext Transfer Protocol
+    POST /?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JjJiZWZkMjEmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=ScreenBrightness HTTP/1.1\r\n
+        Request Method: POST
+        Request URI: /?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JjJiZWZkMjEmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=ScreenBrightness
+            Request URI Path: /
+            Request URI Query: action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JjJiZWZkMjEmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=ScreenBrightness
+                Request URI Query Parameter: action=Device
+                Request URI Query Parameter: devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JjJiZWZkMjEmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9
+                Request URI Query Parameter: type=ScreenBrightness
+        Request Version: HTTP/1.1
+    Content-Type: application/json;charset=UTF-8\r\n
+    Host: 127.0.0.1:11021\r\n
+    Content-Length: 2\r\n
+        [Content length: 2]
+    Expect: 100-continue\r\n
+    \r\n
+    [Response in frame: 5771]
+    [Full request URI: http://127.0.0.1:11021/?action=Device&devicePath=XFw%2fXGhpZCN2aWRfMDQxNiZwaWRfNzM5NSZtaV8wMSM4JjJiZWZkMjEmMCYwMDAwI3s0ZDFlNTViMi1mMTZmLTExY2YtODhjYi0wMDExMTEwMDAwMzB9&type=ScreenBrightness]
+    File Data: 2 bytes
+JavaScript Object Notation: application/json
+Line-based text data: application/json (1 lines)
+    75
+
+0000   02 00 00 00 45 00 00 2a da 8b 40 00 40 06 62 40   ....E..*..@.@.b@
+0010   7f 00 00 01 7f 00 00 01 0c 9e 2b 0d a4 1f 05 a0   ..........+.....
+0020   13 70 85 a5 50 18 00 bf ff 53 00 00 37 35         .p..P....S..75

@@ -23,7 +23,7 @@ public sealed class LocalLConnectClient : ILConnectApiClient
 
     /// <summary>
     /// L-Connect envoie exactement <c>application/json;charset=UTF-8</c> (cf. captures
-    /// <c>_HTTP_REQUEST/http_*.txt</c>). On reproduit l'en-tête à l'identique.
+    /// <c>docs/captures/http_*.txt</c>). On reproduit l'en-tête à l'identique.
     /// </summary>
     private static readonly MediaTypeHeaderValue JsonMediaType =
         new("application/json") { CharSet = "UTF-8" };

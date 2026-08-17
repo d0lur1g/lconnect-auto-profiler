@@ -5,8 +5,8 @@ d'export dont l'agent tire ses profils. Ce document se consulte pendant qu'on co
 installer ou utiliser l'agent, voir le [README](../README.md).
 
 Tout ce qui suit a été établi sur **L-Connect 3 v2.1.23** (service) et vérifié contre les
-captures Wireshark du logiciel officiel, contre la décompilation ILSpy de la v2.1.20, et
-contre l'état que le service persiste sur disque après chaque commande.
+[captures Wireshark](captures/) du logiciel officiel, contre la décompilation ILSpy de la
+v2.1.20, et contre l'état que le service persiste sur disque après chaque commande.
 
 ---
 
@@ -308,16 +308,19 @@ voir §2.
 
 ## Sources
 
-- Captures Wireshark du logiciel officiel : `_HTTP_REQUEST/http_*.txt` du dépôt de
-  décompilation L-Connect (`http_SetFanSpeed.txt`, `http_ScreenConfigJson.txt`,
-  `http_MergeOrder.txt`, `http_PumpSpeed.txt`…). Les tests de
+- Captures Wireshark du logiciel officiel, **versionnées dans ce dépôt** :
+  [`docs/captures/`](captures/) — `http_SetFanSpeed.txt`, `http_ScreenConfigJson.txt`,
+  `http_MergeOrder.txt`, `http_PumpSpeed.txt`… Les tests de
   `tests/LConnect.AutoProfiler.Tests/LocalLConnectClientTests.cs` reproduisent ces charges
   utiles octet pour octet : un test rouge signifie que l'agent ne parle plus le même
-  protocole que L-Connect 3.
+  protocole que L-Connect 3. La marche à suivre pour refaire une capture est dans
+  [`docs/captures/README.md`](captures/README.md).
 - Décompilation ILSpy de L-Connect 3 v2.1.20 (.NET Framework 4.8, non obfusquée) — notamment
   `LConnectService/MainService.cs`, `LConnectService.Products.Galahad2Vision/`,
-  `LConnectCore.Devices/ControllerTypeID.cs`.
+  `LConnectCore.Devices/ControllerTypeID.cs`. **Non versionnée et non redistribuable** : il
+  s'agit de code propriétaire Lian Li, et les composants tiers qu'il embarque ont leurs
+  propres licences.
 - Ressources de l'installation : `C:\Program Files\Lian-Li\L-Connect 3\Assets\ga2v\`.
 
-Ces deux premières sources ne sont pas versionnées ici. Sans elles, les valeurs attendues
-des tests restent la référence.
+Seule la décompilation manque donc à l'appel. Sans elle, les captures ci-dessus et les
+valeurs attendues des tests font référence.
