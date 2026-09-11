@@ -8,6 +8,13 @@ Tout ce qui suit a été établi sur **L-Connect 3 v2.1.23** (service) et vérif
 [captures Wireshark](captures/) du logiciel officiel, contre la décompilation ILSpy de la
 v2.1.20, et contre l'état que le service persiste sur disque après chaque commande.
 
+**Toujours valide en v2.1.28** (vérifié le 2026-08-17) : ni l'API locale ni les charges
+utiles n'ont bougé. Les versions 2.1.26 et 2.1.28 ajoutent des produits (SL/CL FLEX, P28 V2)
+et corrigent l'affichage — dont trois bogues de persistance de l'éclairage **en mode
+filaire** après redémarrage du service, qui touchaient l'effet `Runway`. À surveiller lors
+d'une future montée de version : le format d'export, seul point historiquement instable
+(la 2.1.26 corrige un échec d'import des profils issus de versions antérieures).
+
 ---
 
 ## 1. Point d'entrée

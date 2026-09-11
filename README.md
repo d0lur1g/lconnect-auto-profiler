@@ -171,25 +171,23 @@ Un test rouge signifie que l'agent ne parle plus le même protocole que L-Connec
 
 ## Ajouter un nouveau profil
 
-1. Régler l'ambiance voulue dans L-Connect 3, puis exporter **les deux archives** :
-   *Profile → Export* → `Lighting & Fan Speed` et `LCD Assets`.
-2. Importer :
-   ```powershell
-   .\Scripts\import-profile.ps1 `
-       -LightingZip 'E:\…\matrix - L-Connect_LightingFanSpeed_20260816.zip' `
-       -AssetsZip   'E:\…\matrix - L-Connect_LCDAssets_20260816.zip' `
-       -Name profile-matrix
-   ```
-   Le script décode l'archive vers `data/profiles/profile-matrix.json` et déplie les
-   médias dans `C:\ProgramData\Lian-Li\L-Connect 3\uploaded\`. Sans l'archive de médias,
-   un thème d'écran de type `Image` n'affichera que sa couleur de fond.
-3. Ajouter la règle dans `data/rules/rules.json` :
-   ```json
-   "monjeu": "profile-matrix"
-   ```
-4. `rules.json` et les profils sont rechargés à chaud. En revanche, après installation,
-   l'agent lit `C:\ProgramData\LConnectAutoProfiler\data` : relancer
-   `.\Scripts\install-autostart.ps1` pour y propager le dépôt.
+**→ Procédure détaillée : [docs/ajouter-un-profil.md](docs/ajouter-un-profil.md)** — étapes,
+pièges connus et vérifications.
+
+En résumé : exporter **les deux archives** depuis L-Connect 3 (*Profile → Export* →
+`Lighting & Fan Speed` **et** `LCD Assets`), puis
+
+```powershell
+.\Scripts\import-profile.ps1 `
+    -LightingZip 'E:\…\matrix - L-Connect_LightingFanSpeed_20260817.zip' `
+    -AssetsZip   'E:\…\matrix - L-Connect_LCDAssets_20260817.zip'
+
+.\Scripts\get-foreground-process.ps1   # la clé à mettre dans rules.json
+```
+
+Reste à déclarer `"monjeu": "profile-matrix"` dans `data/rules/rules.json`, puis à propager
+`data/` vers l'installation — l'agent lit `C:\ProgramData\LConnectAutoProfiler\data`, pas le
+dépôt, même si les deux sont rechargés à chaud.
 
 Un profil est un export L-Connect décodé ; le format est décrit dans
 [le protocole, §7](docs/lconnect-protocol.md#7-format-dun-profil-exporté).
